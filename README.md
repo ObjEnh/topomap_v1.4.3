@@ -12,4 +12,6 @@ has been renamed because other topographic objects than buildings may also be pr
 A detailed description of the package and an installation guide are located in the directory '/docs'. 
 All R scripts are in the /R directory. Supporting scripts may be found in the 'support' directory and solutions (tables) 
 for special objects (buildings) of examples may be seen in the directory 'data'. The package is started by the script
-'startup_topomap_v1.4.3.R'.  
+'startup_topomap_v1.4.3.R'. 
+
+Note: The scripts will be added soon. 
