@@ -58,6 +58,7 @@ data/.Rhistory
 !data/table_ISPRS4.pdf
 !results/ISPRS4/dummy.txt
 !results/ISPRS4_DLR10/dummy.txt
+!data/2025_1km_6316_560/images/img.extr.jpg
 #
 #to be removed
 data/ISPRS4_DLR10
@@ -67,7 +68,8 @@ results/ISPRS4_DLR10/
 results/ISPRS4_DLR10/RDP
 prelimnary docs
 R/preliminary
-
-
+#
+data/2025_1km_6316_560/
+data/2025_1km_6316_560/images
 
 #
