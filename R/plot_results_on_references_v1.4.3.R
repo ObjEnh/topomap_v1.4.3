@@ -318,46 +318,7 @@ if (cas == "nonortho_only") {
   b13_angle_df <- data.frame(b13_angle)
   names(b13_angle_df) <- c("nr_center","alpha","x_centre","y_centre")
   b13_angle_df
-  #param_adj_b109.txt
-  #input adjusted line parameters (theta,ro)
-  # fname9 <- paste("./data/",Img_name,"/param_adj_b",bnr2,".txt", sep="")
-  # B6 <- read.table(fname9)
-  # B6
-  #
-  #"lnr" "theta_ang" "ro_pixel" "n_pixel" "theta_adj" "ro_adj" "np"
-  #setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/data")
   phi_deg <- (-B5_6$theta_angle) #change to math-system
-  phi_deg
-  
-  ##correction for b18
-  # phi_deg[3]<-phi_deg[1]-2.5
-  # phi_deg[7]<-(phi_deg[7]-2.5)
-  #phi_deg[9]<-(phi_deg[9]-2.5)
-  phi_deg
-  #change of ro
-  # ind=7
-  # x <- center_pts[ind,2]
-  # y <- center_pts[ind,3]
-  # phi_deg[ind]
-  # theta_math = -phi_deg[ind]
-  # theta_math_arc=theta_math/omega
-  # y <- -y #change to math_system
-  # #y
-  # ro_math_mod <- round(x*cos(theta_math_arc) + y*sin(theta_math_arc),digits=1)
-  # ro_math_mod 
-  # B5_6[ind,6] <- ro_math_mod 
-  # B5_6 #end of correction b18
-  ############
-  #ro_ind <- round((-ro_math - ro_1)/ro_step + 1) #test
-  #ro_ind <- round((ro_math - ro_1)/ro_step + 1)
-  #cat("ro_index= ", ro_ind, "\n")
-  #theta_img
-  #
-  ## intersection of lines
-  #B8 <- B7_seq
-  #B8 #matrix with proper sequence
-  #phi_deg <- (-B8$theta_adj)
-  phi_deg
   phi <- (phi_deg/180)*pi
   m <- length(phi_deg) #number of lines in object
   
@@ -365,14 +326,9 @@ if (cas == "nonortho_only") {
   A <- matrix(nrow=2*m, ncol=m) #matrix
   A[,] <- 0
   A <- design_mat(m,phi)
-  #x0 <- B8$ro_adj
-  #x0 <- B5_6$ro_pixel 
   x0 <- B5_6$ro_pixel
-  x0
-  #x0[8] <- -x0[8] #change of sign
   b0 <- A %*% x0 #calculation of intersections
   b0 #approximate coordinates (math-system)
-  
   ###
   #output of approximate coordinates of polygon corners (vertices)
   setwd(home_dir)
@@ -384,21 +340,6 @@ if (cas == "nonortho_only") {
   #input
   b0_1 <- read.table(fname12,col.names=("xy"))
   b0_1
-  
-  # fname <- paste("./data/",Img_name,"/idxy_LCM_b",bnr2,".csv",sep="")
-  # idxy <- read.table(fname)
-  # n_r_1 <- length(idxy$x)
-  # 
-  # #loop
-  # i=1
-  # 
-  # while(i <= n_r_1) {
-  #   x <- idxy$x[i]
-  #   y <- idxy$y[i]
-  #   points(x, -y, pch=20, cex=0.7, col="red", asp=1) 
-  #   i <- i+1 
-  # }
-  
   #end of plot of all points
   
   ##plot of approximate corner coordinates
@@ -466,36 +407,15 @@ if (cas == "nonortho_only") {
   names(b0_1)="xy"
   b0_2 <- b0_1
   print(intsec_linepair_vertex_coord2)
-  #
-  # cat("are corrections of coordinates necessary? type Y or N: ","\n")
-  # answ <- readline(prompt= " ")
-  # 
-  # if (answ == "Y") {
-  #   setwd(home_dir1)
-  #   source(paste("spObj_plot_results_on_references_v",v_nr,".R",sep = "")) 
-  # }
-  #corrections: b18
-  # intsec_linepair_vertex_coord2[1,2]=-264.7
-  # intsec_linepair_vertex_coord2[3,2]=-239.6
-  # intsec_linepair_vertex_coord2[5,2]=-342.8
-  # #intsec_linepair_vertex_coord2[9,2]=-342.8
-  # intsec_linepair_vertex_coord2[11,2]=-264.7
   intsec_linepair_vertex_coord2
   
   ##plot of approximate coordinates
   display(img_uds,method = "raster")
   intsec_linepair_vertex_coord2
-  #points(-(intsec_linepair_vertex_coord2$x+orig_x_img),(intsec_linepair_vertex_coord2$y-orig_y_img), 
-  #       pch=20, cex=1.5, col="blue", asp=1)
   points((intsec_linepair_vertex_coord2$x-orig_x_img),(intsec_linepair_vertex_coord2$y-orig_y_img), 
          pch=20, cex=1.5, col="blue", asp=1)
-  
-  # lines(-(intsec_linepair_vertex_coord2$x+orig_x_img),(intsec_linepair_vertex_coord2$y-orig_y_img), 
-  #        col="red", asp=1,lwd=2, lty=1)
   lines((intsec_linepair_vertex_coord2$x-orig_x_img),(intsec_linepair_vertex_coord2$y-orig_y_img), 
           col="red", asp=1,lwd=2, lty=1)
-  
-  
   cat("are corrections of coordinates necessary? type Y or N: ")
   answ <- readline("answer: ")
   
@@ -503,40 +423,6 @@ if (cas == "nonortho_only") {
     setwd(home_dir1)
     source("spObj_plot_results_on_references_v1.4.3.R")
   }
-  
-  #store corrected approximate coordinates
-  #input
-  # intsec_linepair_vertex_coord2
-  # setwd(home_dir)
-  # fname12 <- paste("./data/",Img_name,"/b",bnr2,"_coord_appr.txt",sep="")
-  # #b0_1 <- read.table(fname12,col.names=("xy"))
-  # b0_1 <- read.table(fname12)
-  # names(b0_1)="xy"
-  # b0_2 <- b0_1
-  
-  
-  # b0_2$xy[1] <- intsec_linepair_vertex_coord2[1,2]
-  # b0_2$xy[2] <- intsec_linepair_vertex_coord2[1,3]
-  # b0_2$xy[3] <- intsec_linepair_vertex_coord2[2,2]
-  # b0_2$xy[4] <- intsec_linepair_vertex_coord2[2,3]
-  # b0_2$xy[5] <- intsec_linepair_vertex_coord2[3,2]
-  # b0_2$xy[6] <- intsec_linepair_vertex_coord2[3,3]
-  # b0_2$xy[7] <- intsec_linepair_vertex_coord2[4,2]
-  # b0_2$xy[8] <- intsec_linepair_vertex_coord2[4,3]
-  # b0_2$xy[9] <- intsec_linepair_vertex_coord2[5,2]
-  # b0_2$xy[10] <- intsec_linepair_vertex_coord2[5,3]
-  # b0_2$xy[11] <- intsec_linepair_vertex_coord2[6,2]
-  # b0_2$xy[12] <- intsec_linepair_vertex_coord2[6,3]
-  # b0_2$xy[13] <- intsec_linepair_vertex_coord2[7,2]
-  # b0_2$xy[14] <- intsec_linepair_vertex_coord2[7,3]
-  # b0_2$xy[15] <- intsec_linepair_vertex_coord2[8,2]
-  # b0_2$xy[16] <- intsec_linepair_vertex_coord2[8,3]
-  # b0_2$xy[17] <- intsec_linepair_vertex_coord2[9,2]
-  # b0_2$xy[18] <- intsec_linepair_vertex_coord2[9,3]
-  # b0_2$xy[19] <- intsec_linepair_vertex_coord2[10,2]
-  # b0_2$xy[20] <- intsec_linepair_vertex_coord2[10,3]
-  #
-  
   #checkplot
   ##plot of approximate coordinates
   display(img_uds,method = "raster")
@@ -553,13 +439,6 @@ if (cas == "nonortho_only") {
   setwd(home_dir)
   fname12 <- paste("./data/",Img_name,"/b",bnr2,"_coord_appr.txt",sep = "")
   write.table(b0_2,fname12)
-  #setwd(home_dir)
-  #f5 <- paste("./results/",Img_name,"/man","/b",bnr2,"_intsec_linepair_vertex_coord2.txt",sep="")
-  #getwd()
-  #f5
-  #intsec_linepair_vertex_coord2
-  #write.table(intsec_linepair_vertex_coord2,fname12)
-  #intsec_linepair_vertex
   ##generation of length between vertices
   intsec_linepair_vertex_coord2[n_pts+1,] <- intsec_linepair_vertex_coord2[1,]
   len1<-rep(0,n_pts)
@@ -580,30 +459,6 @@ if (cas == "nonortho_only") {
   phi_deg_mod
   
   #if special, use "support_plot_results_on_reference", #11
-  
-  ##manual correction for b18
-  # phi_deg_mod[2] <- phi_deg_mod[2]-180+2.5
-  # phi_deg_mod[4] <- phi_deg_mod[4]-180+2.5
-  # phi_deg_mod[10] <- phi_deg_mod[10]-180+2.5
-  #end correction for b18
-  
-  
-  # if (phi_deg[1]-phi_deg[2] > 0) { #replace by general solution
-  #   phi_deg_mod[2]<- phi_deg[2]+90
-  #   phi_deg_mod[4]<- phi_deg[4]+90
-  #   phi_deg_mod[6]<- phi_deg[6]+90
-  #   # phi_deg_mod[8]<- phi_deg[8]+90
-  # } else {
-  #   phi_deg_mod[2]<- phi_deg[2]-90
-  #   phi_deg_mod[4]<- phi_deg[4]-90
-  #   phi_deg_mod[6]<- phi_deg[6]-90
-  #   # phi_deg_mod[8]<- phi_deg[8]-90
-  # }
-  #error: manual correction b3
-  # ang1[2] <- -21.48
-  # ang1[6] <- -24.86
-  # ang1[8] <- -22.78
-  #ang1
   
   ##generation of theta_average (orthogonal lines)
   idx_even <- seq(2, length(phi_deg), by = 2)
@@ -640,48 +495,7 @@ if (cas == "nonortho_only") {
   phi[idx_even] <- phi_deg_mod2[idx_even] + adjustment
   phi
   #end orthogonal lines
-  # solution for b18
-  # for (i in idx_odd) {
-  #   phi[idx_even] <- -89.908263
-  # }
-  # 
-  # for (i in idx_even) {
-  #   phi[idx_even] <- -179.908263216
-  # }
   
-  #phi[4]= phi[4]-180
-  # phi_deg_mod
-  # phi_mod <- c(-156.883,-109.069,-19.069,-156.883,-66.883)
-  # phi <- phi_mod
-  ##test
-  # phi_deg= c(-63.435, -150.255, -67.011, -152.592, -75.324, -143.130)
-  # phi <- phi_deg
-  # idx <- seq(2, length(phi_deg), by = 2)
-  # adjustment <- if (phi_deg[1] - phi_deg[2] > 0) -90
-  # phi[idx] <- phi[idx] + adjustment
-  # phi
-  # ##
-  #other solution
-  # idx_even <- seq(2, length(phi_deg), by = 2)
-  # idx_odd  <- idx_even - 1
-  # 
-  # diffs <- phi_deg[idx_odd] - phi_deg[idx_even]
-  # 
-  # adjustment <- ifelse(diffs > 0, -90, 90)
-  # 
-  # phi <- phi_deg
-  # phi[idx_even] <- phi[idx_even] + adjustment
-  # phi
-  
-  # ##tilpasning
-  # idx_even <- seq(2, length(phi_deg), by = 2)
-  # idx_odd  <- idx_even - 1
-  # diffs <- phi_deg[idx_odd] - phi_deg[idx_even]
-  # adjustment <- ifelse(diffs > 0, +90, -90)
-  # phi_deg_mod <- phi_deg
-  # phi_deg_mod[idx_even] <- phi_deg[idx_even] + adjustment
-  # phi_deg_mod
-  # ##
   phi_arc <- (phi/180)*pi
   m <- length(phi) #number of lines in object
   
@@ -697,9 +511,7 @@ if (cas == "nonortho_only") {
   #b01 <- read.table(fname12,col.names="xy")
   b01 <- read.table(fname12)
   b01 #approximate corner coordinates
-  #corrections
-  #b01$V1[5]=-239.6
-  #b01$V1[13]=-359.3
+
   b <- rep(0,m)
   b <- b01$xy
   n_b <-length(b01$xy)
@@ -812,8 +624,6 @@ if (cas == "nonortho_only") {
   #change to math-coordinates
   vec6 <- 1 : (n_nonortholines+1)
   for (i in vec6) {   
-    # b_seri_xy2[i,2] <- -b_seri_xy2[i,2] 
-    # b_seri_xy2[i,3] <- b_seri_xy2[i,3]
     b_seri_xy2[i,2] <- b_seri_xy2[i,2] 
     b_seri_xy2[i,3] <- -b_seri_xy2[i,3]
   }
@@ -824,8 +634,11 @@ if (cas == "nonortho_only") {
   #output of final coordinates (math-system)
   setwd(home_dir)
   fname14 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
-  write.table(b_seri_xy2, fname14)
-  
+  fname14
+  #write.table(b_seri_xy2, fname14)
+  ##
+  b_seri_xy2 <- read.table(fname14,header = T)
+  b_seri_xy2
 ##end of adjustment of corner coordinates
   
   # #plot graph (small scale)
@@ -836,8 +649,6 @@ if (cas == "nonortho_only") {
   #      axes = TRUE, ann = T, frame.plot = TRUE, main = paste("building #", bnr2," of image '",Img_name,"'",sep = ""))
   # points(intsec_linepair_vertex_coord2$x,intsec_linepair_vertex_coord2$y,type="p", col="red", pch=20, cex=1)
   # points(intsec_linepair_vertex_coord2$x,intsec_linepair_vertex_coord2$y, type="l", col="green", lty=1, lwd=2)
-  # #
-  # 
   
   ##plot graph (large) scale)
   # dev.list()
@@ -915,7 +726,7 @@ if (cas == "nonortho_only") {
     return(df)
   } #end of function 'ensure_ccw_df2'
   
-  #df
+  df
   b_seri_xy3 <- b_seri_xy2[-nrow(b_seri_xy2),]
   b_seri_xy3_df <- data.frame(b_seri_xy3)
   b_seri_xy3_ccw <- ensure_ccw_df2(b_seri_xy3_df)
@@ -925,11 +736,10 @@ if (cas == "nonortho_only") {
   b_seri_xy3_ccw
   #end of direction of sequence
   
-  #plot vertex numbers onto enlarged graph
+  ##plot vertex numbers onto enlarged graph
   n_x <- length(b_seri_xy3_ccw$x)
   vec_y <- 1 : n_x
   setwd(home_dir3)
-  #f6 = "./2025_1km_6316_560/b305_center_pts.txt" #subject of change
   f6 = paste("./2025_1km_6316_560/b",bnr2,"_center_pts.txt",sep = "")
   f6
   center_pts <- read.table(f6)
@@ -956,10 +766,84 @@ if (cas == "nonortho_only") {
   b_seri_xy2 #math-coordinates in img_system
   # plotRGB(img_uds_302)
   #display(img_rgb_302_EBI,method = "raster")
-  points((-b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
+  points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
          type="l", col="blue", lty=1, lwd=2, asp=1)
-  points((-b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
+  points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
          type="p", col="red", pch=20, cex=1,asp=1)
+  
+  ##plot of lines and vertices in uds 
+  vec_y=1:(length(b_seri_xy2[,2])-1)
+  points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
+         type="l", col="blue", lty=1, lwd=2, asp=1)
+  points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
+         type="p", col="red", pch=20, cex=1,asp=1)
+  for (i in vec_y) {
+  text((b_seri_xy2[i,2]-orig_x_img),(-b_seri_xy2[i,3]-orig_y_img),
+       labels = i, pos=2, offset = 0.7, cex = 1, col = "green")
+  cat("label= ",vec_y[i] ,"\n")
+  }
+  ##end of plot of lines and vertices in uds 
+  
+  #points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
+  #       type="p", col="red", pch=20, cex=1,asp=1)
+  setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/GeoDK_vector/vertex_GeoDKV_img")
+  f5 <- "65_img.txt" #transformed coordinates
+  v_img <- read.table(f5, header = T)
+  v_img
+  v_img2 <- v_img
+  v_img2 <- rbind(v_img,v_img[1,])
+  #names(v_img2) <- c("V1","V2","V3","V4")
+  #n_file <- length(v_img2$V1)
+  #row.names(v_img2) <- 1:n_file
+  v_img2
+  points((v_img2$V3-orig_x_img),(-v_img2$V4-orig_y_img),
+         type="l", col="yellow", lty=1, lwd=2, asp=1)
+  points(v_img$V3-orig_x_img, -v_img$V4-orig_y_img,type="p", col="white", pch=20, cex=1,asp=1)
+  vec_y2 <- 1:length(v_img2$V3)
+  for (i in vec_y2) {
+    text((v_img2$V3[i]-orig_x_img),(-v_img2$V4[i]-orig_y_img),
+       labels = i, pos=2, offset = 0.7, cex = 1, col = "yellow")
+    cat("label= ",i,"\n")
+  }
+  
+  #digitize (test)
+  co_b2 <- locator(6)
+  co_b2
+  orig_x_img
+  orig_y_img=3200
+  co_b2_img <- co_b2
+  co_b2_img$x <- round(co_b2$x+orig_x_img)
+  co_b2_img$y <- round(co_b2$y+orig_y_img)
+  co_b2_img
+  #store
+  setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/results")
+  f1="co_b2_img.txt"
+  write.table(co_b2_img,f1)
+  co_b2_img <- read.table(f1)
+  co_b2_img
+  #read original result
+  # setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/results/2025_1km_6316_560/man")
+  # f2="b2_adj_coord_nonortho_only.txt"
+  setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/results/2025_1km_6316_560")
+  f2="b2_coord_adj_plot.txt"
+  b2_adj_coord <- read.table(f2)
+  b2_adj_coord 
+  b2_adj_coord <- round(b2_adj_coord)
+  b2_adj_coord <- b2_adj_coord[1:6,]
+  b2_adj_coord
+  names(b2_adj_coord) <- c("nr","x","y")
+  dif
+  err_x <- co_b2_img$x - b2_adj_coord$x
+  err_x
+  err_y <- co_b2_img$y + b2_adj_coord$y
+  err_y 
+  #
+  #test v61
+  co_v61 <- locator(12)
+  co_v61
+  f2="co_v61.txt"
+  write.table(co_v61,f2)
+  
   #test
   # vec=1:(n_nonortholines+1)
   # b_seri_xy2
