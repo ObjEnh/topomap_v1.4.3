@@ -200,12 +200,14 @@ points(b$Points_x[i],-b$Points_y[i], col="green", asp=1, type="p", pch=20, cex=1
 ## end of script ## 3. plot of building onto graph
 ################################################################################
 
-## 4.plot of outline with vertices & line-numbers onto enlarged orthoimage
+## 4. plot of outline with vertices & line-numbers onto enlarged orthoimage
 
 display(img_uds,method = "raster")
 vec_y <- 1 : n_x
 
 #loop
+xc <- xc_LCM
+yc <- yc_LCM
 for (i in vec_y) {
   cat("i=",i,"\n")
   browser()
@@ -421,17 +423,7 @@ b_all_nr <- read.table(fname13)
 b_all_nr <- as.vector(b_all_nr$x)
 b_all_nr
 #
-##modification for building #2
-# bnr2=2
-# setwd(home_dir)
-# fname12 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
-# b <- read.table(fname12, header=T)
-# b
-# orig_y_extr
-# b$X.y=b$X.y-orig_y_extr
-# b
-#write.table(b,fname12)
-# end of modification
+
 display(img_extr,method="raster") #image 'extr'
 #loop
 #for (k in b_all_nr$x) {
@@ -818,7 +810,7 @@ for (i in vec1) {
 
 #end of script ##9. 'plotting of not-enhanced building outlines by means of orthoimage'
 ################################################################################
-##10. plotting of vertex-numbers onto graph
+## 10. plotting of vertex-numbers onto graph
 par(mai = c(1.02,0.82,0.82,0.42)) #setup of margins/plot region [inches]
 x <- xc
 y <- yc
