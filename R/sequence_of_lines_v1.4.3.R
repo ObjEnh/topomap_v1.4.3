@@ -150,6 +150,7 @@ if (sek == "Mpts") {
   b13_angle_df
   b13_angle_df2 <- b13_angle_df
   n_x <- length(PC_nr)
+  centers_PC
   vec_y <- 1 : n_x
   for(i2 in vec_y) {
     lnum <- i2
@@ -176,7 +177,7 @@ if (sek == "Mpts") {
   nr_dpx <<- round(r_max2/5) #displacement of number in x-direction
   
   for (i in vec4) {
-    browser() # if display point by point
+    #browser() # if display point by point
     cat("nr_center= ",b13_angle_df2$nr_center[i],"\n")
     points(b13_angle_df2$x_centre[i],-b13_angle_df2$y_centre[i], asp=1, pch=20,col="black", cex=1.5)
     text((b13_angle_df2$x_centre[i]+nr_dpx),(-b13_angle_df2$y_centre[i]),labels[i], cex=1,col="red")
