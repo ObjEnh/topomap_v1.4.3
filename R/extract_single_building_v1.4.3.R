@@ -106,7 +106,8 @@ cat("attribute of label= ", attr_lab,"\n") #
 setwd(home_dir)
 #LCM_enh_b=readImage(paste("./data/",Img_name,"/images/LCM_cart_enh_b3_scaled_2.jpg",sep = "")) #classification by DT, scaled affine
 #LCM_enh_b=readImage(paste("./data/",Img_name,"/images/LCM_cart_enh_b3.jpg",sep = "")) #classification by DT
-LCM_enh_b=readImage(paste("./data/",Img_name,"/images/LCM_cart_enh_b3_nn.jpg",sep = "")) #classification by DT
+#LCM_enh_b=readImage(paste("./data/",Img_name,"/images/LCM_cart_enh_b3_nn.jpg",sep = "")) #classification by DT
+LCM_enh_b=readImage(paste("./data/",Img_name,"/images/LCM_cart_enh_b3_nn_2.jpg",sep = "")) #classification by DT
 #display(LCM_enh_b, method="browser") #to be used for checking of image
 display(LCM_enh_b, method="raster") #optional
 LCM_enh_b <- 1 - LCM_enh_b #option: change to negative
@@ -127,8 +128,8 @@ if (answ2 == "Y") {
     # use of LCM
     cat("digitize center of building in enhanced LCM","\n")
     loc <- locator(1) #digitize center of object in LCM_extr
-    xc_LCM <- loc$x
-    yc_LCM <- loc$y
+    xc_LCM <- as.integer(loc$x)
+    yc_LCM <- as.integer(loc$y)
     points(xc_LCM,yc_LCM,pch=3, cex=2,col="red")
     cat("x_obj_centre= ",xc_LCM,"\n")
     cat("y_obj_centre= ",yc_LCM,"\n")
@@ -141,10 +142,10 @@ if (answ2 == "Y") {
     # img2_rgb
     #
     #library("EBImage")
-    img3_rgb <-readImage(f4) #original image (8000x8000,1kmx1km)
+    img3_rgb <- suppressWarnings(readImage(f4)) #original image (8000x8000,1kmx1km)
     #str(img3_rgb)
     #head(img3_rgb)
-    display(img3_rgb) #see at "Viewer"
+    #display(img3_rgb) #see at "Viewer"
     display(img3_rgb,"raster")
     img_x_max <- dim(img3_rgb)[1]
     img_y_max <- dim(img3_rgb)[2]
@@ -156,8 +157,8 @@ if (answ2 == "Y") {
     # yc_LCM <- readline("yc_img= ")
     # yc_LCM <- as.numeric(yc_img)
     # loc <- locator(1)
-    xc_LCM <- loc$x
-    yc_LCM <- loc$y
+    # xc_LCM <- loc$x
+    # yc_LCM <- loc$y
     #points(x,y,pch=3, cex=2,col="red") 
     cat("x_obj_centre= ",xc_LCM,"\n")
     cat("y_obj_centre= ",yc_LCM,"\n")
@@ -165,7 +166,7 @@ if (answ2 == "Y") {
     ## display of PC and orthoimage in large scale
     dx=dy=289
     #r_max=round(dx/1.2)
-    extr_orig_x_img = 0 #origo-coordinates of 'extract' in img_system 
+    extr_orig_x_img = 0 #origo-coordinates of 'extract' in img-system 
     extr_orig_y_img = 3200
     orig_x_LCM <- extr_orig_x_img
     orig_y_LCM <- extr_orig_y_img
@@ -180,9 +181,9 @@ if (answ2 == "Y") {
       orig_x_img = 0
     }
     
-    # if (orig_y_img < 0) {
-    #   orig_y_img = 0 
-    # }
+    if (orig_y_img < 0) {
+      orig_y_img = 0
+    }
     # orig_x_extr=0
     # orig_y_extr=0
     
@@ -197,20 +198,20 @@ if (answ2 == "Y") {
     orig_y_img
     
     #wind_x_img <- as.integer(xc_LCM + dx) + orig_x_LCM #new
-    wind_x_img <- round(xc_LCM + dx) + orig_x_LCM #new
+    wind_x_img <- (xc_LCM + dx) + orig_x_LCM #new
     #wind_y_img <- as.integer(yc_LCM + dy) + orig_y_LCM #new
-    wind_y_img <- round(yc_LCM + dy) + orig_y_LCM #new 
+    wind_y_img <- (yc_LCM + dy) + orig_y_LCM #new 
     wind_x_img
     wind_y_img
     
     ##test for extension of maximum 'img' format
     
-    if (wind_x_img > img_x_max) {
-      wind_x_img <- img_x_max
+    if (wind_x_img > extr_x_max) {
+      wind_x_img <- extr_x_max
     }
     
     if (wind_y_img > (extr_y_max + extr_orig_y_img)) {
-      wind_y_img <- (extr_y_max + extr_orig_y_img) # to make number of pixels= 6400
+      wind_y_img <- extr_y_max +  extr_orig_y_img # to make number of pixels= 6400
     }
     
     ## display enlarged ortho-image and PC of building-outline
@@ -219,12 +220,12 @@ if (answ2 == "Y") {
     dim(img_uds)
     display(img_uds,method = "raster")
     #display(img_uds,method = "browser") #enables zooming
-    #points(xc_LCM-orig_x_img+orig_x_LCM,yc_LCM+orig_y_LCM-orig_y_img,pch=3, asp=1, cex=1.3, col="red")
+    points(xc_LCM-orig_x_img+orig_x_LCM,yc_LCM+orig_y_LCM-orig_y_img,pch=3, asp=1, cex=1.3, col="red")
     #rm(img3_rgb)
     #
     display(LCM_b,"raster")
     print(LCM_b)
-    
+  
     # extr_x_max <- dim(LCM_b)[1]
     # extr_y_max <- dim(LCM_b)[2]
     # 
@@ -268,35 +269,31 @@ if (answ2 == "Y") {
     #stop("proceed manually-check dimensions")
     display(LCM_b,"raster")
     #LCM_b_uds <- LCM_b[orig_x_img:wind_x_img, 0:wind_y_extr] #extacting from 'extr'
-    LCM_b_uds <- LCM_b[uds_orig_x_extr:uds_wind_x_extr, uds_orig_y_extr:uds_wind_y_extr]
+    LCM_b_uds <- LCM_b[uds_orig_x_extr:uds_wind_x_extr, uds_orig_y_extr:(uds_wind_y_extr)] 
     #orig_x_img:wind_x_img, orig_y_img:wind_y_img
     
     dim(LCM_b_uds)
     display(LCM_b_uds,"raster")
-    #rm(LCM_enh_b_uds)
+    dim(img_uds)
+    display(img_uds,method = "raster")
+    if (dim(img_uds)[1] != dim(LCM_b_uds)[1] || dim(img_uds)[2] != dim(LCM_b_uds)[2]) {
+      stop("dimension are not equal -> correct")
+    }
     bw <- LCM_b_uds
     bw
     # Normalize bw to [0,1]
     bw <- normalize(bw)
     dim(bw)
-    # Split RGB channels
-    # r <- channel(rgb, "red")
-    # g <- channel(rgb, "green")
-    # b <- channel(rgb, "blue")
     display(img_uds)
-    dim(img_uds)
-    dim(bw)
+    
     r <- channel(img_uds, "red")
     g <- channel(img_uds, "green")
     b <- channel(img_uds, "blue")
     
     #blend:
     #bw acts like a mask (alpha)
-    # r_new <- (1 - bw) * r + bw * 1  # red goes to 1
-    # g_new <- (1 - bw) * g             # green fades out
-    # b_new <- (1 - bw) * b             # blue fades out
     
-    #test
+    #blend
     alpha=0.95
     bw_new <- (1-alpha)*bw
     r_new <- (1 - bw_new) * r + bw_new * 1     # red goes to 1
@@ -307,279 +304,146 @@ if (answ2 == "Y") {
     str(result)
     plot(result)
     dim(result)
-    
-    ##
-    #alpha <- bw  # or whatever controls opacity
-    
-    # r_new <- (1 - alpha) * r + alpha * 1
-    # g_new <- (1 - alpha) * g + alpha * 0
-    # b_new <- (1 - alpha) * b + alpha * 0
-    
-    ##
-    
-    #result=(1−α)⋅original+α⋅red
-    
-    # alpha=0.4
-    # bw_new <- (1-alpha)*bw +r_new
-    # display(bw_new,"raster")
-    ##
-    
-    # Recombine
-    # result <- rgbImage(red = r_new, green = g_new, blue = b_new)
-    # plot(result)
-    #test
     obj_na <- paste("uds_b",bnr2,"_combi_class_color",sep="")
     obj_na
-    #assign(obj_na, result)
-    #obj_na
-    #
     combi_data <- list()
     combi_data[[obj_na]] <- result
-    #combi_data[["uds_b13_combi_class_color"]]
-    #
-    #names(combi_data)
     f2 = paste("uds_b",bnr2,"_combi_class_color.rds",sep="")
-    f2
-    #combi_data[["uds_b16_combi_class_color"]]
-    combi_data[[paste("uds_b",bnr2,"_combi_class_color.rds",sep="")]]
     combi_data
     #store
     setwd(home_dir4)
-    #getwd()
-    #saveRDS(combi_data[[obj_na]], file = "uds_b16_combi_class_color.rds")
     saveRDS(combi_data, file = f2)
     #read
-    combi_data <- readRDS("uds_b16_combi_class_color.rds")
-    #combi_data <- readRDS(f2)
+    combi_data <- readRDS(f2)
     str(combi_data)
-    str(combi_data@.Data)
-    display(combi_data@.Data[,,1],"raster")
+    combi_data[[1]]
     res_combi <- combi_data[[1]]
-    display(combi_data[[1]],"raster")
     display(res_combi,"raster")
-    # uds_b13_combi_class_color <- result
-    # f=paste(home_dir4,"/uds_b",bnr2,"_class+color.tif",sep="")
-    # display(uds_b13_combi_class_color,"raster")
-    # #store/read
-    # writeImage(uds_b13_combi_class_color,f)
-    # uds_b13_combi_class_color <- readImage(f)
-    #display(uds_b14_combi_class_color,"raster")
-    display(res_combi,"raster")
-    display(img_uds,method = "raster")
+    cat("select manual (M) or automated (A) generation of vectors","\n")
+    answ7 <- readline("type M or A: ")
     
-    cat("continue with support_line_detection.R ##18 (digitized in LCM_extr","\n")
-    cat("and detect lines by digitizing two points per line","\n")
-    setwd(home_dir2)
-    source(paste("./support/support_line_detection.R", sep=""))
-  } #end answ6="1" 
-  
-  #test
-  # print(img2_rot)
-  # orig_x_img
-  # wind_x_img
-  # orig_y_img
-  # wind_y_img
-  # #new object
-  # #class_orig_b7 <- img2_rot[orig_x_img:wind_x_img, (orig_y_img-orig_y_extr):(wind_y_img-orig_y_extr)]
-  # class_orig_b7 <- LCM_b[orig_x_img:wind_x_img, (orig_y_img-orig_y_extr):(wind_y_img-orig_y_extr)]
-  # print(class_orig_b7)
-  # display(class_orig_b7,"raster")
-  # #colorMode(class_orig_b6)=Color
-  # class_orig_b7_k <-channel(class_orig_b7,"rgb")
-  # class_orig_b7_k
-  # display(class_orig_b7,"raster")
-  # display(img_uds,method = "raster")
-  # combined_color_gray_b6 <- combine(class_orig_b7_k,img_uds)
-  # class_orig_b7_color3 <- rgbImage(red=class_orig_b7_k,green=class_orig_b7_k, blue=class_orig_b7_k)
-  # combined_color_b7 <- combine(class_orig_b7_color3,img_uds)
-  # display(combined_color_b7,"raster")
-  # ##used approach
-  # library(EBImage)
-  # colorMode(class_orig_b7)=Grayscale
-  # class_orig_b7
-  # # Assume:
-  #bw = grayscale image (values 0–1)
-  # # rgb = color image
-  # 
-  # # Normalize just in case
-  # #bw <- normalize(bw)
-  # bw <- normalize(class_orig_b7)
-  # bw
-  # # Create empty channels
-  # zero <- bw * 0
-  
-  # # Map bw to red channel
-  # red_img <- rgbImage(red = bw, green = zero, blue = zero)
-  # 
-  # display(red_img)
-  #
-  # Split RGB channels
-  # r <- channel(rgb, "red")
-  # g <- channel(rgb, "green")
-  # b <- channel(rgb, "blue")
-  # r <- channel(img_uds, "red")
-  # g <- channel(img_uds, "green")
-  # b <- channel(img_uds, "blue")
-  # 
-  # # Add bw signal into red channel
-  # r_new <- normalize(r + bw)
-  
-  # Recombine
-  # combined <- rgbImage(red = r_new, green = g, blue = b)
-  # 
-  # display(combined)
-  
-  ##used approach, which maintains full color image
-  #library(EBImage)
-  
-  # Normalize bw to [0,1]
-  bw <- normalize(bw)
-  
-  # Split RGB channels
-  r <- channel(rgb, "red")
-  g <- channel(rgb, "green")
-  b <- channel(rgb, "blue")
-  
-  # Blend:
-  # bw acts like a mask (alpha)
-  r_new <- (1 - bw) * r + bw * 1     # red goes to 1
-  g_new <- (1 - bw) * g             # green fades out
-  b_new <- (1 - bw) * b             # blue fades out
-  
-  # Recombine
-  plot(result)
-  result <- rgbImage(red = r_new, green = g_new, blue = b_new)
-  uds_combi_class_color <- result
-  f=paste(home_dir4,"/uds_b",bnr2,"_class+color.tif",sep="")
-  f
-  #display(uds_combi_class_color,"raster")
-  #store/read
-  writeImage(uds_combi_class_color,f)
-  uds_combi_class_color <- readImage(f)
-  display(uds_combi_class_color,"raster")
-  str(uds_combi_class_color)
-  b3_combi_mat <- imageData(uds_combi_class_color)[,,1]
-  #
-  b3_combi <- rast(f)
-  ext(b3_combi) <- c(0,579,0,579)
-  str(b3_combi)
-  dim(b3_combi)
-  length(b3_combi[,,1])
-  b3_combi_R <- b3_combi[,,1]
-  str(b3_combi_R)
-################################################################################  
-  if (answ6 == "2") {
-    #use of orthoimage
-    #derivation of "OrgImgFilename2"
-    library("terra")
-    setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/orthofoto/udpakket_GEODKO")
-    fname <- "2025_1km_6316_560.tif"
+    if (answ7=="M") {
+      cat("continue with support_line_detection.R ##18 (manual determination in LCM_extr","\n")
+      cat("and detect lines by digitizing two points per line","\n")
+      setwd(home_dir2)
+      source(paste("./support/support_line_detection.R", sep=""))
+    } #end answ6="1" 
     
-    img <- rast(fname)
-    # img
-    # str(img)
-    # head(img)
-    # nlyr(img)
-    # plot(img)
-    # plot(img[[1]])
-    # plot(img[[4]])
-    # res(img)
-    # ncell(img)
-    # dim(img[[1]])
-    #values(img)[1:10]
-    #values(img[[4]])[1:6]
-    #plotRGB(img)
-    img_rgb <- c(img[[1]],img[[2]],img[[3]])
-    #head(img_rgb)
-    #rm(img)
-    plot(img_rgb)
-    setwd(OrgImgPathname)
-    #writeRaster(img_rgb, "rgb_3band.tif", datatype="INT1U", overwrite=TRUE)
-    f4 <- "rgb_3band.tif"
-    img2_rgb <- rast(f4)
-    #plot(img2_rgb)
-    img2_rgb
+    if (answ7=="A") {
+      cat("continue with 'line_detection.R' ","\n")
+      setwd(home_dir2)
+      source(paste("line_detection_v",v_nr,".R", sep=""))
+    } #end answ6="1" 
+    
+    ##used approach, which maintains full color image
+    #library(EBImage)
+    
+    # Normalize bw to [0,1]
+    bw <- normalize(bw)
+    
+    # Split RGB channels
+    r <- channel(rgb, "red")
+    g <- channel(rgb, "green")
+    b <- channel(rgb, "blue")
+    
+    # Blend:
+    # bw acts like a mask (alpha)
+    r_new <- (1 - bw) * r + bw * 1     # red goes to 1
+    g_new <- (1 - bw) * g             # green fades out
+    b_new <- (1 - bw) * b             # blue fades out
+    
+    # Recombine
+    plot(result)
+    result <- rgbImage(red = r_new, green = g_new, blue = b_new)
+    uds_combi_class_color <- result
+    f=paste(home_dir4,"/uds_b",bnr2,"_class+color.tif",sep="")
+    f
+    #display(uds_combi_class_color,"raster")
+    #store/read
+    writeImage(uds_combi_class_color,f)
+    uds_combi_class_color <- readImage(f)
+    display(uds_combi_class_color,"raster")
+    str(uds_combi_class_color)
+    b3_combi_mat <- imageData(uds_combi_class_color)[,,1]
     #
-    library("EBImage")
-    img3_rgb <-readImage(f4)
-    #str(img3_rgb)
-    #head(img3_rgb)
-    display(img3_rgb) #see at "Viewer#
+    b3_combi <- rast(f)
+    ext(b3_combi) <- c(0,579,0,579)
+    str(b3_combi)
+    dim(b3_combi)
+    length(b3_combi[,,1])
+    b3_combi_R <- b3_combi[,,1]
+    str(b3_combi_R)
     
-    # f5 <- "2025_1km_6316_560.tfw"
-    # rgb_3band_tfw <- read.table(f5)
-    # rgb_3band_tfw
-    # img3_rgb.tfw <- rgb_3band_tfw
-    #display(img3_rgb)
-    #plot(img3_rgb)
-    # OrgImgFilename2 <- "rgb_3band.tif"
-    # ##
-    # 
-    # setwd(OrgImgPathname)
-    # img_ref <- readImage(OrgImgFilename2)
-    # img_x_max <- dim(img_ref)[1]
-    # img_y_max <- dim(img_ref)[2]
-    # #display(img_ref,method = "raster")
-    # display(img_ref)
-    #zoom in (100%)
-    #read coordinates of object-center
-    # cat("type in image-coordinates: xc_img, yc_img")
-    # xc_img <- readline("xc_img= ")
-    # xc_img <- as.numeric(xc_img)
-    # yc_img <- readline("yc_img= ")
-    # yc_img <- as.numeric(yc_img)
-    # loc <- locator(1)
-    # xc <- loc$x
-    # yc <- loc$y
-    #points(x,y,pch=3, cex=2,col="red") 
-    cat("x_obj_centre= ",xc_img,"\n")
-    cat("y_obj_centre= ",yc_img,"\n")
-    #points(xc_img,yc_img,pch=3, asp=1, cex=1.0, col="red")
-    ## display of PC and orthoimage in large scale
-    dx=dy=289
-    #r_max=round(dx/1.2)
-    orig_x_img<-as.integer(xc_img - dx) #r_max is of variable size
-    orig_y_img<-as.integer(yc_img - dy) 
+  } #end of manual generation of vectors (answ7)
+  ################################################################################  
+    if (answ6 == "2") {
+      #use of orthoimage
+      #derivation of "OrgImgFilename2"
+      library("terra")
+      setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/orthofoto/udpakket_GEODKO")
+      fname <- "2025_1km_6316_560.tif"
+      
+      img <- rast(fname)
+      img_rgb <- c(img[[1]],img[[2]],img[[3]])
+      #head(img_rgb)
+      #rm(img)
+      plot(img_rgb)
+      setwd(OrgImgPathname)
+      #writeRaster(img_rgb, "rgb_3band.tif", datatype="INT1U", overwrite=TRUE)
+      f4 <- "rgb_3band.tif"
+      img2_rgb <- rast(f4)
+      #plot(img2_rgb)
+      img2_rgb
+      #library("EBImage")
+      img3_rgb <- readImage(f4)
+      display(img3_rgb) #see at "Viewer"
+      cat("x_obj_centre= ",xc_img,"\n")
+      cat("y_obj_centre= ",yc_img,"\n")
+      #points(xc_img, yc_img,pch=3, asp=1, cex=1.0, col="red")
+      ## display of PC and orthoimage in large scale
+      dx=dy=289
+      #r_max=round(dx/1.2)
+      orig_x_img <- as.integer(xc_img - dx) #r_max is of variable size
+      orig_y_img <- as.integer(yc_img - dy) 
+      
+      if (orig_x_img < 0) { #solves problems at edges of orthoimage
+        orig_x_img = 0
+      }
+      
+      if (orig_y_img < 0) {
+        orig_y_img = 0 
+      }
+      
+      orig_x_img
+      orig_y_img
+      wind_x_img <- as.integer(orig_x_img + 2*dx)
+      wind_y_img <- as.integer(orig_y_img + 2*dy)
+      
+      ##test for extension of maximum image format
+      
+      if (wind_x_img > img_x_max) {
+        wind_x_img <- img_x_max
+      }
+      
+      if (wind_y_img > img_y_max) {
+        wind_y_img <- img_y_max
+      }
+      
+      ## display enlarged ortho-image and PC of building-outline
+      img_uds <- img_ref[orig_x_img:wind_x_img, orig_y_img:wind_y_img, 1:3]
+      display(img_uds,method = "raster")
+      #display(img_uds,method = "browser") #enables zooming
+      points(xc_img-orig_x_img,yc_img-orig_y_img,pch=3, asp=1, cex=1.3, col="red")
     
-    if (orig_x_img < 0) { #solves problems at edges of orthoimage
-      orig_x_img = 0
-    }
     
-    if (orig_y_img < 0) {
-      orig_y_img = 0 
-    }
-    
-    orig_x_img
-    orig_y_img
-    wind_x_img <- as.integer(orig_x_img + 2*dx)
-    wind_y_img <- as.integer(orig_y_img + 2*dy)
-    
-    ##test for extension of maximum image format
-    
-    if (wind_x_img > img_x_max) {
-      wind_x_img <- img_x_max
-    }
-    
-    if (wind_y_img > img_y_max) {
-      wind_y_img <- img_y_max
-    }
-    
-    ## display enlarged ortho-image and PC of building-outline
-    img_uds <- img_ref[orig_x_img:wind_x_img, orig_y_img:wind_y_img, 1:3]
-    display(img_uds,method = "raster")
-    #display(img_uds,method = "browser") #enables zooming
-    points(xc_img-orig_x_img,yc_img-orig_y_img,pch=3, asp=1, cex=1.3, col="red")
-  
-  
-    cat("continue with 'support_line_detection.R ##18 (digitized in LCM_extr) or 
-        ##19.(digitized in orthoimage)' ","\n")
-    cat("and detect lines by digitizing two points per line","\n")
-    setwd(home_dir2)
-    source(paste("./support/support_line_detection.R", sep="")) 
+      cat("continue with 'support_line_detection.R ##18 (digitized in LCM_extr) or 
+          ##19.(digitized in orthoimage)' ","\n")
+      cat("and detect lines by digitizing two points per line","\n")
+      setwd(home_dir2)
+      source(paste("./support/support_line_detection.R", sep="")) 
+    } #end of manual generation of vectors (answ7)
   } #end of answ6="2"
-  
-} #end of digitizing object-center
-
+ 
 ##enhancement of raster image
 LCM_enh_b_t <- EBImage::thresh(LCM_enh_b,2,2,0.01) #thresholding -> white outlines
 display(LCM_enh_b_t, method="raster")
@@ -719,7 +583,7 @@ plotPar #check
 bnr2
 file1 <- paste('./data/',Img_name,'/images/b',bnr2,'_new8.tif',sep = "")
 tiff(file1, width=578, height=578, units="px", bg = "white")
-r_max2 <- round(1.1*r_max)
+r_max2 <- round(1.1 * r_max)
 # plot(coords$x, coords$y, pch=16, cex=0.2,col="black",
 #   asp=1,xlim=c(xc-r_max2,xc+r_max2),ylim=c(yc+r_max2,
 #    yc-r_max2),xlab = NULL,ylab=NULL, ann= T, main=paste("b", bnr2), axes=TRUE)
