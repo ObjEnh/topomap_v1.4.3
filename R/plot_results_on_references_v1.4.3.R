@@ -33,11 +33,13 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
   #
   f6 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
   xy_5pts <- read.table(f6)
-  names(xy_5pts) <- c("x","y")
+  xy_5pts <- read.table(f6, )
+  names(xy_5pts) <- c("nr","x","y")
+  xy_5pts <- xy_5pts[-1]
   xy_5pts
-  
   ##plot of outline with vertices & line-numbers onto enlarged orthoimage
   n_x1 <- length(b13_angle_df2$nr_center)
+  #n_x1 <- length(b2_angle_df2$nr_center)
   centers_PC <- matrix(nrow=n_x1,ncol=3) #new
   vec <- 1:n_x1
   for (i in vec) { 
@@ -51,13 +53,13 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
   n_x <- length(PC_nr)
   vec_y <- 1 : (n_x + 1)
   #browser()
-  points(as.integer(pc3$col-orig_x), as.integer(pc3$row-orig_y), 
+  points(as.integer(pc3$col-orig_x_img), as.integer(orig_y_extr+pc3$row-orig_y_img), 
            pch=20, asp=1, cex=0.3, col="green")
-  points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="red")
-  points(intsec_linepair_vertex_coord2[,3]-orig_x,
-           (-intsec_linepair_vertex_coord2[,4] - orig_y),
+  points(xc-orig_x_img,orig_y_extr+yc-orig_y_img,pch=3, asp=1, cex=1.3, col="red")
+  points(intsec_linepair_vertex_coord2[,3]-orig_x_img,
+           (-intsec_linepair_vertex_coord2[,4] - orig_y_img),
            pch=20, asp=1, cex=1.5, col="red")
-  lines(xy_5pts[,2]-orig_x, (-xy_5pts[,3]-orig_y),  col="blue", asp=1, type="l", lwd=2, lty=1)
+  lines(xy_5pts[,1]-orig_x_img, (-xy_5pts[,2]-orig_y_img),  col="blue", asp=1, type="l", lwd=2, lty=1)
     
   #loop
   i=1
@@ -70,7 +72,7 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
 
   for (i in vec_y) {
     cat("i=",i,"\n") 
-    text(intsec_linepair_vertex_coord2[i,3]-orig_x,(-intsec_linepair_vertex_coord2[i,4]-orig_y), 
+    text(intsec_linepair_vertex_coord2[i,3]-orig_x_img,(-intsec_linepair_vertex_coord2[i,4]-orig_y_img), 
            labels = intsec_linepair_vertex_coord2[i,2], 
            pos=2, offset = 0.7, cex = 1, col = "white")
   } #end for-loop
@@ -80,7 +82,7 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
   
   #end of plot of outline with vertexes & line-numbers onto enlarged orthoimage
   
-  ##plot of coordinates and connecting lines of object onto orthoimage
+  ##plot of coordinates and connecting lines of object onto orthoimage (large scale)
   setwd(home_dir)
   fname12 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
   b <- read.table(fname12)
@@ -94,10 +96,9 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
   n_x <- length(PC_nr)
   vec_y <- 1 : n_x
   orig_y <- (-orig_y_math) #change to img-system
-  #orig_y
   points((xc-orig_x),(yc-orig_y),pch=3, asp=1, cex=1.3, col="red")
   points(pc3$col-orig_x,pc3$row-orig_y,pch=20,asp=1,cex=0.3,col="green")
-  lines((b$Points_x-orig_x),(b$Points_y-orig_y),col="red",asp=1,type="l",lwd=2,lty=1)
+  lines((b$Points_x-orig_x_img),(b$Points_y-orig_y_img),col="red",asp=1,type="l",lwd=2,lty=1)
   
   #plot of lines one by one
   display(img_uds,method = "raster")
@@ -107,12 +108,12 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
   #loop
   for (i in vec_y) {
     cat("i=",i,"\n")
-    b$Points_x_red[i] <- b$Points_x[i]-orig_x
-    b$Points_x_red[i+1] <- b$Points_x[i+1]-orig_x
-    b$Points_y_red[i] <- b$Points_y[i]-orig_y
-    b$Points_y_red[i+1] <- b$Points_y[i+1]-orig_y
+    b$Points_x_red[i] <- b$Points_x[i]-orig_x_img
+    b$Points_x_red[i+1] <- b$Points_x[i+1]-orig_x_img
+    b$Points_y_red[i] <- b$Points_y[i]-orig_y_img
+    b$Points_y_red[i+1] <- b$Points_y[i+1]-orig_y_img
     lines(b$Points_x_red[i:(i+1)],b$Points_y_red[i:(i+1)],
-          col="blue",asp=1,type="l",lwd=2,lty=1)
+          col="white",asp=1,type="l",lwd=2,lty=1)
   } #end for-loop
   
   #end of plot at large scale 
@@ -131,23 +132,23 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
     source(paste("extract_single_building_v",v_nr,".R",sep = ""))  
   }
 
-  ##plot of coordinates and connecting lines of object onto orthoimage
-  #small scale 
+  ##plot of coordinates and connecting lines of object onto orthoimage (small scale) 
   setwd(home_dir)
   fname12 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
   b <- read.table(fname12,header=T)
-  cat("plot of orthoimage", "\n")
+  cat("plot of orthoimage (small scale)", "\n")
   k1 <- nrow(b)
   names(b) <- c("Points_nr","Points_x","Points_y")
   b$Points_y <- (-b$Points_y) #change to img-system
   b2 <- b[,2:3]
   b2
   b2_mod <- b2
-  b2_mod[,2] <- b2$Points_y + orig_y_extr
-  b2_mod <- b2_mod[,1:2]
+  #b2_mod[,2] <- b2$Points_y + orig_y_img
+  #b2_mod <- b2_mod[,1:2]
+  b2_mod
   #plot of final results onto orthoimage (small scale)
   setwd(OrgImgPathname)
-  img_ref <- readImage(OrgImgFilename2)
+  img_ref <- suppressWarnings(readImage(OrgImgFilename2))
   display(img_ref, method = "raster")
   
   i <- 0
@@ -171,92 +172,92 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
   }
   
   if (answ == "Y") {
-    
-    #plot onto Ground Truth (small scale)
-    setwd(OrgGtsPathname)
-    img_GTS <- readImage(OrgGtsFilename)
-    display(img_GTS, method="raster")
-    display(img_GTS)
-    i <- 0
-    while(i < k1) {
-      i <- i+1
-      lines(b2, col="red", asp=1, type="l", lwd=2, lty=1)
-    } #end while
-    
-    #plot onto Ground Truth (large scale)
-    GTS_uds <- img_GTS[orig_x:wind_x, orig_y:wind_y, 1:3]
-    display(GTS_uds, method="raster")
-    
-    for (i in vec_y) {
-      cat("i=",i,"\n")
-      b$Points_x_red[i] <- b$Points_x[i]-orig_x
-      b$Points_x_red[i+1] <- b$Points_x[i+1]-orig_x
-      b$Points_y_red[i] <- b$Points_y[i]-orig_y
-      b$Points_y_red[i+1] <- b$Points_y[i+1]-orig_y
-      lines(b$Points_x_red[i:(i+1)],b$Points_y_red[i:(i+1)],
-            col="red",asp=1,type="l",lwd=2,lty=1)
-    } #end for-loop i
-  
+  #   
+  #   #plot onto Ground Truth (small scale)
+  #   setwd(OrgGtsPathname)
+  #   img_GTS <- readImage(OrgGtsFilename)
+  #   display(img_GTS, method="raster")
+  #   display(img_GTS)
+  #   i <- 0
+  #   while(i < k1) {
+  #     i <- i+1
+  #     lines(b2, col="red", asp=1, type="l", lwd=2, lty=1)
+  #   } #end while
+  #   
+  #   #plot onto Ground Truth (large scale)
+  #   GTS_uds <- img_GTS[orig_x:wind_x, orig_y:wind_y, 1:3]
+  #   display(GTS_uds, method="raster")
+  #   
+  #   for (i in vec_y) {
+  #     cat("i=",i,"\n")
+  #     b$Points_x_red[i] <- b$Points_x[i]-orig_x
+  #     b$Points_x_red[i+1] <- b$Points_x[i+1]-orig_x
+  #     b$Points_y_red[i] <- b$Points_y[i]-orig_y
+  #     b$Points_y_red[i+1] <- b$Points_y[i+1]-orig_y
+  #     lines(b$Points_x_red[i:(i+1)],b$Points_y_red[i:(i+1)],
+  #           col="red",asp=1,type="l",lwd=2,lty=1)
+  #   } #end for-loop i
+  # 
   } #end if answ="Y")
   
-  cat("Test on agreement with the Ground Truth","\n")
-  
-  if (proc_mode == "demo") {
-    cat("if demo - type Y ","\n")
-  }
-
-  answ <- readline("does the result agree with the Ground Truth? type Y or N: ")
-  
-
-  if (answ == "Y") { 
-  
-    if (Img_name == "ISPRS7") { 
-    
-    #plot object onto map (Ground Truth, map_ISPRS7)
-    par(mai = c(1.02,0.82,0.82,0.42)) #setup of margins/plot region [inches]
-    x=0
-    y=0
-    plot(x,-y, pch=3, cex=1.5,  cex.axis = 1.2, cex.lab=1.5, col="red", asp=1, xlim=c(1,1887), ylim=c(-2557,-1), 
-         axes = TRUE, ann = T, frame.plot = TRUE, main = paste("building #", bnr2," of image '",Img_name,"'",sep = ""))
-    
-    } #end image "ISPRS7"
-  
-    if (Img_name == "ISPRS1") { 
-      #plot object onto map (Ground Truth, map_ISPRS7)
-      par(mai = c(1.02,0.82,0.82,0.42)) #setup of margins/plot region [inches]
-      x=0
-      y=0
-      plot(x,-y, pch=3, cex=1.5,  cex.axis = 1.2, cex.lab=1.5, col="red", asp=1, xlim=c(1,1919), ylim=c(-2569,-1), 
-           axes = TRUE, ann = T, frame.plot = TRUE, main = paste("building #", bnr2," of image '",Img_name,"'",sep = ""))
-    } #end plot on image ISPRS1
-  
-    fname12 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
-    setwd(home_dir)
-    b <- read.table(fname12,header=T)
-    k1 <- nrow(b)
-    names(b) <- c("Points_nr","Points_x","Points_y")
-    b3 <- b[,2:3]
-    print(b3)
-    cat("plot of building-outline","\n")
-
-    #loop
-    i <- 0
-    
-    while(i < k1) {
-      i <- i + 1
-      lines(b3, col="black", asp=1, type="l", lwd=1, lty=1)
-    } #end loop while
-    
-  } else { #poor agreement
-    cat ("start again with this object and select other values for 'cas' and/or 'sek' ","\n")
-    setwd(home_dir2)
-    source(paste("extract_single_building_v",v_nr,".R",sep = ""))  
-  } #end if-else
-  
+  # cat("Test on agreement with the Ground Truth","\n")
+  # 
+  # if (proc_mode == "demo") {
+  #   cat("if demo - type Y ","\n")
+  # }
+  # 
+  # answ <- readline("does the result agree with the Ground Truth? type Y or N: ")
+  # 
+  # 
+  # if (answ == "Y") { 
+  # 
+  #   if (Img_name == "ISPRS7") { 
+  #   
+  #   #plot object onto map (Ground Truth, map_ISPRS7)
+  #   par(mai = c(1.02,0.82,0.82,0.42)) #setup of margins/plot region [inches]
+  #   x=0
+  #   y=0
+  #   plot(x,-y, pch=3, cex=1.5,  cex.axis = 1.2, cex.lab=1.5, col="red", asp=1, xlim=c(1,1887), ylim=c(-2557,-1), 
+  #        axes = TRUE, ann = T, frame.plot = TRUE, main = paste("building #", bnr2," of image '",Img_name,"'",sep = ""))
+  #   
+  #   } #end image "ISPRS7"
+  # 
+  #   if (Img_name == "ISPRS1") { 
+  #     #plot object onto map (Ground Truth, map_ISPRS7)
+  #     par(mai = c(1.02,0.82,0.82,0.42)) #setup of margins/plot region [inches]
+  #     x=0
+  #     y=0
+  #     plot(x,-y, pch=3, cex=1.5,  cex.axis = 1.2, cex.lab=1.5, col="red", asp=1, xlim=c(1,1919), ylim=c(-2569,-1), 
+  #          axes = TRUE, ann = T, frame.plot = TRUE, main = paste("building #", bnr2," of image '",Img_name,"'",sep = ""))
+  #   } #end plot on image ISPRS1
+  # 
+  #   fname12 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
+  #   setwd(home_dir)
+  #   b <- read.table(fname12,header=T)
+  #   k1 <- nrow(b)
+  #   names(b) <- c("Points_nr","Points_x","Points_y")
+  #   b3 <- b[,2:3]
+  #   print(b3)
+  #   cat("plot of building-outline","\n")
+  # 
+  #   #loop
+  #   i <- 0
+  #   
+  #   while(i < k1) {
+  #     i <- i + 1
+  #     lines(b3, col="black", asp=1, type="l", lwd=1, lty=1)
+  #   } #end loop while
+  #   
+  # } else { #poor agreement
+  #   cat ("start again with this object and select other values for 'cas' and/or 'sek' ","\n")
+  #   setwd(home_dir2)
+  #   source(paste("extract_single_building_v",v_nr,".R",sep = ""))  
+  # } #end if-else
+  # 
   #store bnr2 in a file containing all processed buildings
   setwd(home_dir)
   fname15 <- paste("./results/",Img_name,"/b_all.txt",sep="")
-  write.table(bnr2, file= fname15, row.names = F, col.names = F, append=TRUE)
+  #write.table(bnr2, file= fname15, row.names = F, col.names = F, append=TRUE)
   
   ##processing of other objects (buildings)
 
@@ -298,14 +299,13 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all"
     } else {
       cat("end of program 'plot_results_on_references.R'","\n")
     } #end if-else
-    
+    #cat(paste0(rep("x", 90), collapse = ""), "\n")
   } #end if answ2 = "N"
-  
+  cat(paste0(rep("x", 90), collapse = ""), "\n")  
 } #end of cases=1,2,3,4
 ################################################################################
 
 if (cas == "nonortho_only") { 
-  
   setwd(home_dir)
   fname10 <- paste("./data/",Img_name,"/b",bnr2,"_B5_6.txt", sep="")
   B5_6 <- read.table(fname10)
@@ -329,11 +329,9 @@ if (cas == "nonortho_only") {
   x0 <- B5_6$ro_pixel
   b0 <- A %*% x0 #calculation of intersections
   b0 #approximate coordinates (math-system)
-  ###
   #output of approximate coordinates of polygon corners (vertices)
   setwd(home_dir)
   fname12 <- paste("./data/",Img_name,"/b",bnr2,"_coord_appr.txt",sep="")
-  b0
   write.table(b0,fname12,sep="  ")
   ##plot of intersected points
   
@@ -434,7 +432,7 @@ if (cas == "nonortho_only") {
   lines((intsec_linepair_vertex_coord2$x-orig_x_img),(intsec_linepair_vertex_coord2$y-orig_y_img), 
         col="red", asp=1,lwd=2, lty=1)
   
-  ##continue after correction of special Object
+  ##continue after correction of special object
   print(b0_2)
   setwd(home_dir)
   fname12 <- paste("./data/",Img_name,"/b",bnr2,"_coord_appr.txt",sep = "")
@@ -511,7 +509,6 @@ if (cas == "nonortho_only") {
   #b01 <- read.table(fname12,col.names="xy")
   b01 <- read.table(fname12)
   b01 #approximate corner coordinates
-
   b <- rep(0,m)
   b <- b01$xy
   n_b <-length(b01$xy)
@@ -635,7 +632,7 @@ if (cas == "nonortho_only") {
   setwd(home_dir)
   fname14 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
   fname14
-  #write.table(b_seri_xy2, fname14)
+  write.table(b_seri_xy2, fname14)
   ##
   b_seri_xy2 <- read.table(fname14,header = T)
   b_seri_xy2
@@ -726,7 +723,7 @@ if (cas == "nonortho_only") {
     return(df)
   } #end of function 'ensure_ccw_df2'
   
-  df
+  
   b_seri_xy3 <- b_seri_xy2[-nrow(b_seri_xy2),]
   b_seri_xy3_df <- data.frame(b_seri_xy3)
   b_seri_xy3_ccw <- ensure_ccw_df2(b_seri_xy3_df)
@@ -737,6 +734,7 @@ if (cas == "nonortho_only") {
   #end of direction of sequence
   
   ##plot vertex numbers onto enlarged graph
+  
   n_x <- length(b_seri_xy3_ccw$x)
   vec_y <- 1 : n_x
   setwd(home_dir3)
@@ -764,8 +762,6 @@ if (cas == "nonortho_only") {
   #plot onto orthoimage (large scale)
   display(img_uds,method = "raster") #image "uds"
   b_seri_xy2 #math-coordinates in img_system
-  # plotRGB(img_uds_302)
-  #display(img_rgb_302_EBI,method = "raster")
   points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
          type="l", col="blue", lty=1, lwd=2, asp=1)
   points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
@@ -786,98 +782,109 @@ if (cas == "nonortho_only") {
   
   #points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
   #       type="p", col="red", pch=20, cex=1,asp=1)
-  setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/GeoDK_vector/vertex_GeoDKV_img")
-  f5 <- "65_img.txt" #transformed coordinates
-  v_img <- read.table(f5, header = T)
-  v_img
-  v_img2 <- v_img
-  v_img2 <- rbind(v_img,v_img[1,])
-  #names(v_img2) <- c("V1","V2","V3","V4")
-  #n_file <- length(v_img2$V1)
-  #row.names(v_img2) <- 1:n_file
-  v_img2
-  points((v_img2$V3-orig_x_img),(-v_img2$V4-orig_y_img),
-         type="l", col="yellow", lty=1, lwd=2, asp=1)
-  points(v_img$V3-orig_x_img, -v_img$V4-orig_y_img,type="p", col="white", pch=20, cex=1,asp=1)
-  vec_y2 <- 1:length(v_img2$V3)
-  for (i in vec_y2) {
-    text((v_img2$V3[i]-orig_x_img),(-v_img2$V4[i]-orig_y_img),
-       labels = i, pos=2, offset = 0.7, cex = 1, col = "yellow")
-    cat("label= ",i,"\n")
-  }
-  
-  #digitize (test)
-  co_b2 <- locator(6)
-  co_b2
-  orig_x_img
-  orig_y_img=3200
-  co_b2_img <- co_b2
-  co_b2_img$x <- round(co_b2$x+orig_x_img)
-  co_b2_img$y <- round(co_b2$y+orig_y_img)
-  co_b2_img
-  #store
-  setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/results")
-  f1="co_b2_img.txt"
-  write.table(co_b2_img,f1)
-  co_b2_img <- read.table(f1)
-  co_b2_img
-  #read original result
-  # setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/results/2025_1km_6316_560/man")
-  # f2="b2_adj_coord_nonortho_only.txt"
-  setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/results/2025_1km_6316_560")
-  f2="b2_coord_adj_plot.txt"
-  b2_adj_coord <- read.table(f2)
-  b2_adj_coord 
-  b2_adj_coord <- round(b2_adj_coord)
-  b2_adj_coord <- b2_adj_coord[1:6,]
-  b2_adj_coord
-  names(b2_adj_coord) <- c("nr","x","y")
-  dif
-  err_x <- co_b2_img$x - b2_adj_coord$x
-  err_x
-  err_y <- co_b2_img$y + b2_adj_coord$y
-  err_y 
-  #
-  #test v61
-  co_v61 <- locator(12)
-  co_v61
-  f2="co_v61.txt"
-  write.table(co_v61,f2)
-  
-  #test
-  # vec=1:(n_nonortholines+1)
-  # b_seri_xy2
-  # for (i in vec) { 
-  # points((b_seri_xy2[,2][i]-orig_x_img),(-b_seri_xy2[,3][i]-orig_y_img),pch=3,
-  #        type="l", col="blue", lty=1, lwd=2, asp=1)
+  # setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/GeoDK_vector/vertex_GeoDKV_img")
+  # f5 <- "65_img.txt" #transformed coordinates
+  # v_img <- read.table(f5, header = T)
+  # v_img
+  # v_img2 <- v_img
+  # v_img2 <- rbind(v_img,v_img[1,])
+  # #names(v_img2) <- c("V1","V2","V3","V4")
+  # #n_file <- length(v_img2$V1)
+  # #row.names(v_img2) <- 1:n_file
+  # v_img2
+  # points((v_img2$V3-orig_x_img),(-v_img2$V4-orig_y_img),
+  #        type="l", col="yellow", lty=1, lwd=2, asp=1)
+  # points(v_img$V3-orig_x_img, -v_img$V4-orig_y_img,type="p", col="white", pch=20, cex=1,asp=1)
+  # vec_y2 <- 1:length(v_img2$V3)
+  # for (i in vec_y2) {
+  #   text((v_img2$V3[i]-orig_x_img),(-v_img2$V4[i]-orig_y_img),
+  #      labels = i, pos=2, offset = 0.7, cex = 1, col = "yellow")
+  #   cat("label= ",i,"\n")
   # }
-  center_pts
-  
-  #test xc/yc
-  #points(xc-orig_x, yc-orig_y,
-  #       type="p", pch=20, col="red", cex=2, asp=1)
-  # points(xc-orig_x_img, -yc - orig_y_img,
-  #        type="p", pch=20, col="red", cex=2, asp=1)
-  # points(xc_img - orig_x_img, yc_img - orig_y_img,
-  #        type="p", pch=20, col="red", cex=1, asp=1)
-  points(xc_LCM - orig_x_img, yc_LCM - orig_y_img + orig_y_LCM,
-         type="p", pch=3, col="cyan", cex=1, asp=1) #center of uds
-  #points(plotPar[1]-orig_x, plotPar[2]-orig_y,
-  #       type="p", pch=20, col="blue", cex=2, asp=1)
-  
-  vec5=1:n_nonortholines2
-  
-  for (i in vec5) {
-    points(center_pts[i,2]-orig_x_img, center_pts[i,3,]-orig_y_img,type="p", pch=20, col="green", cex=1, asp=1)
+  # 
+  # #digitize (test)
+  # co_b2 <- locator(6)
+  # co_b2
+  # orig_x_img
+  # orig_y_img=3200
+  # co_b2_img <- co_b2
+  # co_b2_img$x <- round(co_b2$x+orig_x_img)
+  # co_b2_img$y <- round(co_b2$y+orig_y_img)
+  # co_b2_img
+  # #store
+  # setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/results")
+  # f1="co_b2_img.txt"
+  # write.table(co_b2_img,f1)
+  # co_b2_img <- read.table(f1)
+  # co_b2_img
+  # #read original result
+  # # setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/results/2025_1km_6316_560/man")
+  # # f2="b2_adj_coord_nonortho_only.txt"
+  # setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/results/2025_1km_6316_560")
+  # f2="b2_coord_adj_plot.txt"
+  # b2_adj_coord <- read.table(f2)
+  # b2_adj_coord 
+  # b2_adj_coord <- round(b2_adj_coord)
+  # b2_adj_coord <- b2_adj_coord[1:6,]
+  # b2_adj_coord
+  # names(b2_adj_coord) <- c("nr","x","y")
+  # dif
+  # err_x <- co_b2_img$x - b2_adj_coord$x
+  # err_x
+  # err_y <- co_b2_img$y + b2_adj_coord$y
+  # err_y 
+  # #
+  # #test v61
+  # co_v61 <- locator(12)
+  # co_v61
+  # f2="co_v61.txt"
+  # write.table(co_v61,f2)
+  # 
+  # #test
+  vec=1:(n_nonortholines+1)
+  b_seri_xy2
+  for (i in vec) {
+  points((b_seri_xy2[,2][i]-orig_x_img),(-b_seri_xy2[,3][i]-orig_y_img),pch=20,
+          type="p", col="blue", lty=1, lwd=2, asp=1)
+  points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
+           type="l", col="green", lty=1, lwd=2, asp=1)
   }
   
-  #
-  b_seri_xy3_ccw
+  points((b_seri_xy2[,2]-orig_x_img),(-b_seri_xy2[,3]-orig_y_img),
+         type="l", col="green", lty=1, lwd=2, asp=1)
+  # center_pts
+  # 
+  # #test xc/yc
+  # #points(xc-orig_x, yc-orig_y,
+  # #       type="p", pch=20, col="red", cex=2, asp=1)
+  # # points(xc-orig_x_img, -yc - orig_y_img,
+  # #        type="p", pch=20, col="red", cex=2, asp=1)
+  # # points(xc_img - orig_x_img, yc_img - orig_y_img,
+  # #        type="p", pch=20, col="red", cex=1, asp=1)
+  # points(xc_LCM - orig_x_img, yc_LCM - orig_y_img + orig_y_LCM,
+  #        type="p", pch=3, col="cyan", cex=1, asp=1) #center of uds
+  # #points(plotPar[1]-orig_x, plotPar[2]-orig_y,
+  # #       type="p", pch=20, col="blue", cex=2, asp=1)
+  # 
+  # vec5=1:n_nonortholines2
+  # 
+  # for (i in vec5) {
+  #   points(center_pts[i,2]-orig_x_img, center_pts[i,3,]-orig_y_img,type="p", pch=20, col="green", cex=1, asp=1)
+  # }
+  # 
+  
+  ## plot of final ccw-coordinates in enlarged orthoimage
+  display(img_uds,method = "raster") #image "uds"
+  b_seri_xy3_ccw2 <- b_seri_xy3_ccw
+  b_seri_xy3_ccw2[9,] <- b_seri_xy3_ccw2[1,]
+  b_seri_xy3_ccw2
   center_pts
   n_x <- nrow(b_seri_xy2)-1
-  
+  points((b_seri_xy3_ccw2[,2]-orig_x_img),(-b_seri_xy3_ccw2[,3]-orig_y_img),
+         type="l", col="blue", lty=1, lwd=2, asp=1)
+
   vec_y <- 1 : n_x
-  
+
   for (i in vec_y) {
     #browser()
     cat("i=",i,"\n")
@@ -887,9 +894,11 @@ if (cas == "nonortho_only") {
     cat("line-nr= ", center_pts[i,1],"\n")
     text(center_pts[i,2]-orig_x_img, center_pts[i,3]-orig_y_img,
          labels = center_pts[i,1], pos=2, offset = 0.7, cex = 1, col = "blue") #line labels
+    points(center_pts[i,2]-orig_x_img, center_pts[i,3]-orig_y_img, type="p", col="blue", pch=20, asp=1)
+    points(b_seri_xy3_ccw2[i,2]-orig_x_img,-b_seri_xy3_ccw2[i,3]-orig_y_img, type="p", col="red", pch=20, asp=1)
   } #end for-loop
+  # end of plot of outline with vertex-numbers onto enlarged orthoimage
   
-  #end of plot of outline with vertex-numbers onto enlarged orthoimage
   cat("does the result agree with the orthoimage (large scale)?","\n")
   
   if (proc_mode == "demo") {
@@ -933,6 +942,7 @@ if (cas == "nonortho_only") {
   # #end of plotting the results for cas=nonortho_only
   # 
   b_seri_xy3_ccw$x <- -b_seri_xy3_ccw$x 
+  
   ##storage of coordinates (ccw)
   setwd(home_dir)
   b_seri_xy3_ccw #math-system
@@ -943,7 +953,7 @@ if (cas == "nonortho_only") {
   #store building label (bnr2) in a file containing all processed buildings
   setwd(home_dir)
   fname15 <- paste("./results/",Img_name,"/b_all.txt",sep="")
-  write.table(bnr2, file= fname15, row.names = F, col.names = F, append=TRUE)
+  #write.table(bnr2, file= fname15, row.names = F, col.names = F, append=TRUE)
   #
   
   ##processing of other objects (buildings)
@@ -1042,8 +1052,10 @@ if (cas == "nonortho_only_RDP") {
   
   #plot onto orthoimage (large scale)
   display(img_uds,method = "raster")
-  lines(intsec_linepair_vertex_coord2[,3]-orig_x, 
-        (-intsec_linepair_vertex_coord2[,4]-orig_y),col="white",asp=1,type="l",lwd=2,lty=1)
+  # lines(intsec_linepair_vertex_coord2[,3]-orig_x, 
+  #       (-intsec_linepair_vertex_coord2[,4]-orig_y),col="white",asp=1,type="l",lwd=2,lty=1)
+  lines(intsec_linepair_vertex_coord2[,3]-orig_x_img, 
+        (-intsec_linepair_vertex_coord2[,4]-orig_y_img),col="white",asp=1,type="l",lwd=2,lty=1)
   
   ## make direction of sequence counter-clockwise (ccw)
   
@@ -1073,7 +1085,10 @@ if (cas == "nonortho_only_RDP") {
 
   for (i in vec_y) {
     #cat("i=",i,"\n")
-    text(intsec_linepair_vertex_coord3[i,3]-orig_x,(-intsec_linepair_vertex_coord3[i,4]-orig_y),
+    # text(intsec_linepair_vertex_coord3[i,3]-orig_x,(-intsec_linepair_vertex_coord3[i,4]-orig_y),
+    #      labels = intsec_linepair_vertex_coord3[i,2],
+    #      pos=2, offset = 0.7, cex = 1, col = "white")
+    text(intsec_linepair_vertex_coord3[i,3]-orig_x_img,(-intsec_linepair_vertex_coord3[i,4]-orig_y_img),
          labels = intsec_linepair_vertex_coord3[i,2],
          pos=2, offset = 0.7, cex = 1, col = "white")
   } #end for-loop
@@ -1182,6 +1197,8 @@ if (cas == "nonortho_only_RDP") {
   cat("end of software package 'topomap'\n")
 } #end of case="nonortho_only_RDP" 
 
-#cat("end of software package 'topomap'\n")
+cat("end of software package 'topomap'\n")
+cat(paste0(rep("x", 90), collapse = ""), "\n") 
+
 #invokeRestart("abort")
 ###############################################################################
