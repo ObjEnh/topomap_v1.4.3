@@ -516,7 +516,7 @@ if (Img_name == "2025_1km_6316_560") {
     B5_6R4
     row.names(B5_6R4) <- 1 : length(B5_6R4$lnr)
     B5_6R4
-  } #end b2
+  } #end of b2
   
 } #end of orthoimage "2025_1km_6316_560"
 
