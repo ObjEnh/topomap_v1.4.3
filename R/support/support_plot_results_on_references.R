@@ -136,7 +136,7 @@ while(i < k2) {
 setwd(home_dir)
 x=0
 y=0
-bnr2=26 #number of building
+bnr2=26 #number of building (subject of change)
 dev.set(2)
 plot(x,-y, pch=3, cex=1, cex.axis=1,cex.lab=1,col="red", asp=1, 
      xlim=c(1,img_x_max), ylim=c(-img_y_max,-1), main = paste("b",bnr2," of orthoimage ",
@@ -860,7 +860,6 @@ cat("theta_average= ",theta_average,"degrees","\n")
 
 #end of script ## 11.
 ################################################################################
-
 ##end of script 'supplementing software to script 'plot_results_on_references.R'
 
 
