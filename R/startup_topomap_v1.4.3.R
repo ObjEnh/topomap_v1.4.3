@@ -134,8 +134,8 @@ if (Img_name == "2025_1km_6316_560") {
   img_x_max=8000
   img_y_max=8000
   ##setting of path- & file-name for original data:
-  OrgClassResPathname <- paste(home_dir,"/data",sep = "")  #classification result by DT3_18
-  OrgClassResFilename <- "LCM_b.tif" #extracted class 'building', gray, #pixel size=0.28305m ?
+  #OrgClassResPathname <- paste(home_dir,"/data",sep = "")  #classification result by DT3_18
+  #OrgClassResFilename <- "LCM_b.tif" #extracted class 'building', gray, #pixel size=0.28305m ?
   #generate file in 'support_startup_topomap' script #1.
   #OrgImgPathname <- paste(home_dir,"/data/",sep = "")
   OrgImgPathname <- "C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/orthofoto/udpakket_GEODKO"
@@ -151,14 +151,17 @@ if (Img_name == "2025_1km_6316_560") {
 #setwd(home_dir3)
 setwd("C:/Users/Joachim/R_programs/EduServ17Mat_fork/gen_LCM/Lundby_Bakker/Datas")
 fn="LCM_3samples_30_attr_extr_b.tif" #with DTmodel_not_norm_08_03_2026
-#writeRaster(LCM_30_attr_extr,filename = fn, gdal=c("COMPRESS=NONE", "TFW=YES"),datatype='INT1U',overwrite=TRUE)
+#fn="LCM_6samples_12_attr_extr_b_DTmodel_18_08_2026.tif" #LCM generated with DT_18_08_2026
+#fn="LCM_RF_30_attr_6samples_extr_b.tif" #LCM generated with RF_20_08_2026
+#writeRaster(LCM_RF_30_attr_6samples_extr_b,filename = fn, gdal=c("COMPRESS=NONE", "TFW=YES"),datatype='INT1U',overwrite=TRUE)
+#writeRaster(LCM_12_attr_extr,filename = fn, gdal=c("COMPRESS=NONE", "TFW=YES"),datatype='INT1U',overwrite=TRUE)
 #read
 library(terra)
 #pal2 <- c("red","gray","green","darkgreen","white")
 pal3<- c("white","red")
-LCM_30_attr_extr <- rast(fn) #read
-LCM_30_attr_extr
-plot(LCM_30_attr_extr, col=pal3)
+LCM_extr <- rast(fn) #read
+LCM_extr
+plot(LCM_extr, col=pal3)
 #
 
 ##setting of parameters
