@@ -521,5 +521,14 @@ if (Img_name == "ISPRS4_DLR10") {
   
 } #end of ISPRS4_DLR10
 
+# if (Img_name == "2025_1km_6316_560") {
+#   
+#   #b2 
+#   
+#   if (bnr2 == 2 && p_pos == "cor_img") {
+#     
+#   } #end b2 - "cor_img"
+#   
+# } #end of "2025_1km_6316_560"
 ##end of script 'spObj_sequence_of_lines.R'
 ################################################################################
