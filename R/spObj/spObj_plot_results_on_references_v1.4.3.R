@@ -11,16 +11,6 @@ if (Img_name == "2025_1km_6316_560") {
   
   ##b18
   #cas='nonortho_only'
-  # solution for b18
-  # for (i in idx_odd) {
-  #   phi[idx_even] <- -89.908263
-  # }
-  # 
-  # for (i in idx_even) {
-  #   phi[idx_even] <- -179.908263216
-  # }
-  
-  #b18
   
   if (bnr2 == 18 && cas == "nonortho_only") { 
     #corrections: b18
