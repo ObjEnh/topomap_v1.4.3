@@ -11,6 +11,7 @@ loadLib_op <- function() { #required R-packages
   library("nlme")
   library("RDP")
   library("sf")
+  library("terra")
 } #end of function 'loadLib_op()'
 
 #end of script 'func_loadLib_op.R
