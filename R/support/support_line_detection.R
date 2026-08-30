@@ -4,7 +4,7 @@
 ##instruction: please activate external graphical window when using function 'locator()'
 ##author: Joachim Höhle
 ##GNU General Public License (GPL)
-stop("select script ##")
+stop("select script ## 18. or other script")
 ## contents:
 
 ## 1.improving the ro-range in Hough space
@@ -276,7 +276,7 @@ if (orig_y < 0) {
 }
 
 dev.set(2)
-img_uds <- img_ref[orig_x : wind_x, abs(orig_y) : wind_y,1:3]
+#img_uds <- img_ref[orig_x : wind_x, abs(orig_y) : wind_y,1:3]
 display(img_uds, method = "raster")
 #display(img_uds,method = "browser") #display enables zooming
 points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="yellow")
@@ -406,7 +406,7 @@ points(xc,yc,pch=3, asp=1, cex=1.3, col="red")
 points(as.integer(pc3$col), as.integer(pc3$row), 
        pch=20, asp=1, cex=0.3, col="green")
 #
-img_uds <- img_ref[orig_x : wind_x, orig_y : wind_y, 1:3]
+#img_uds <- img_ref[orig_x : wind_x, orig_y : wind_y, 1:3]
 display(img_uds, method = "raster")
 #display(img_uds,method = "browser") #display enables zooming
 points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="red")
@@ -553,8 +553,6 @@ if (theta_ind > 36) {
   theta_ind <- theta_ind - 36
 }
 
-theta_ind 
-
 ro_img <- (-ro_math) #change of sign for ro_math? (manual correction!)
 #ro_img <- ro_math #no change of sign for ro_math? (manual correction!)
 ro_ind <- round((ro_img - ro_1)/ro_step + 1)
@@ -573,11 +571,7 @@ for (i in vec) {
   
 } 
 
-n_pix
 ro_pixel <- ro_step * (ro_ind - 1) + ro_1
-ro_pixel
-theta_ind
-ro_ind
 #
 B4[1,]
 B4
@@ -654,13 +648,12 @@ B4[lnr,]
 PC_number <- lnr
 B[PC_number,]
 P <- PC_segment_4(PC_number) #generation of point clusters (PC) of one line segment
-#head(P)
+head(P)
 
 #plotting of line segment
 points(as.integer(pc3$col-orig_x), as.integer(pc3$row-orig_y), 
        pch=20, asp=1, cex=0.3, col="green")
 plot_PC(PC_number) #call of function, P_red with col="blue"
-#head(P)
 
 #output
 setwd(home_dir)
@@ -711,7 +704,7 @@ cat("ro_index= ", ro_ind, "\n")
 #example ISPRS1, b18, line-index (i) in B: 24
 
 #display enlarged ortho_image and plot of PC of building outline
-img_uds <- img_ref[orig_x:wind_x,orig_y:wind_y,1:3]
+#img_uds <- img_ref[orig_x:wind_x,orig_y:wind_y,1:3]
 display(img_uds, method = "raster")
 points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="red")
 points(as.integer(pc3$col-orig_x), as.integer(pc3$row-orig_y), 
@@ -812,8 +805,6 @@ round(xy1$y[1])
 
 min(simplified_lines_cor$x)
 max(simplified_lines_cor$x)
-
-
 
 for (i in vec) {
   
@@ -918,12 +909,11 @@ x=347.016571737633  #vertex 274, math_system
 y=-681.142744278041
 #points(x-orig_x,y-orig_y,pch=3, asp =1, cex=2,asp=1, col="blue") #large scale
 points(x,-y,pch=3, asp =1, cex=2,asp=1, col="green") #small scale
-
 ## end of ## 13.transformation from xy-system to theta/ro-system 
 
 ## 14.generate vertex-labels from digitized coordinates
 #digitize coordinates of vertices
-img_uds <- img_ref[orig_x:wind_x,orig_y:wind_y,1:3]
+#img_uds <- img_ref[orig_x:wind_x,orig_y:wind_y,1:3]
 display(img_uds, method = "raster")
 points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="red")
 points(as.integer(pc3$col-orig_x), as.integer(pc3$row-orig_y), 
@@ -1076,7 +1066,7 @@ write.table(lnr_det7,f6)
 ## 15.digitizing of polygon-vertices
 
 #display of enlarged orthoimage
-img_uds <- img_ref[orig_x:wind_x,orig_y:wind_y,1:3]
+#img_uds <- img_ref[orig_x:wind_x,orig_y:wind_y,1:3]
 display(img_uds, method = "raster")
 points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="green")
 points(as.integer(pc3$col-orig_x), as.integer(pc3$row-orig_y), 
@@ -1360,7 +1350,7 @@ write.table(lnr_det7_combined,f6)
 
 
 ## plot of lines with known vertex-label
-img_uds <- img_ref[orig_x : wind_x, abs(orig_y) : wind_y,1:3]
+#img_uds <- img_ref[orig_x : wind_x, abs(orig_y) : wind_y,1:3]
 display(img_uds, method = "raster")
 #display(img_uds,method = "browser") #display enables zooming
 points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="yellow")
@@ -1442,16 +1432,16 @@ for (i in vec3) {
 #display of orthoimage (large scale)
 #display enlarged ortho_image and PC of building outline
 
-if (orig_x < 0) { #solves problems at edges of orthoimage
-  orig_x = 0
+if (orig_x_img < 0) { #solves problems at edges of orthoimage
+  orig_x_img = 0
 }
 
-if (orig_y < 0) {
-  orig_y = 0
+if (orig_y_img < 0) {
+  orig_y_img = 0
 }
 
 dev.set(2)
-img_uds <- img_ref[orig_x : wind_x, abs(orig_y) : wind_y,1:3]
+#img_uds <- img_ref[orig_x : wind_x, abs(orig_y) : wind_y,1:3]
 display(img_uds, method = "raster")
 points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="yellow")
 points(as.integer(pc3$col-orig_x), as.integer(pc3$row-orig_y), 
@@ -2047,7 +2037,7 @@ f2
 #combi_data <- readRDS("uds_b16_combi_class_color.rds")
 combi_data <- readRDS(f2)
 combi_data
-display(combi_data,"raster")
+#display(combi_data,"raster")
 display(res_combi,"raster")
 display(img_uds,method = "raster")
 #uds_b13_combi_class_color <- readImage(f)
@@ -2485,9 +2475,7 @@ center_pts #center_pts of lines
 theta_math = 180 - theta_img
 theta_math_arc=theta_math/omega
 y <- -y #change to math_system
-y
 ro_math <- round(x*cos(theta_math_arc) + y*sin(theta_math_arc))
-ro_math 
 #ro_ind <- round((-ro_math - ro_1)/ro_step + 1) #test
 #ro_ind <- round((ro_math - ro_1)/ro_step + 1)
 #cat("ro_index= ", ro_ind, "\n")
