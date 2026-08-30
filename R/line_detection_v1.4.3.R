@@ -497,7 +497,7 @@ plot(xc,-yc,pch=3,cex=1.5,col="red",asp=1,xlim=c(xc-r_max2,xc+r_max2),ylim=c(-(y
 points(pc3$col, -pc3$row, pch=20, asp=1, cex=0.5, col="green")
 
 ##plot of first point clouds (n_long_PCs) of Hough-transform
-#n_long_PCs=10
+n_long_PCs=10
 cat("choose a reference line from the selected number of longest lines","\n") 
 vec <- 1 : n_long_PCs #can be changed
 
@@ -694,7 +694,7 @@ B5_4_ord
 ## check of building outline by means of orthoimage
 
 ##derivation of "OrgImgFilename2"
-library("terra")
+#library("terra")
 # setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/orthofoto/udpakket_GEODKO")
 # fname <- "2025_1km_6316_560.tif"
 # img <- rast(fname)
@@ -726,7 +726,7 @@ library("terra")
 # img3_rgb <-readImage(f4)
 # str(img3_rgb)
 # head(img3_rgb)
-# display(img3_rgb)
+display(img3_rgb)
 
 # f5 <- "2025_1km_6316_560.tfw"
 # rgb_3band_tfw <- read.table(f5)
@@ -735,9 +735,9 @@ library("terra")
 #display(img3_rgb)
 #plot(img3_rgb)
 #
-# OrgImgFilename2 <- "rgb_3band.tif"
-# setwd(OrgImgPathname)
-# img_ref <- readImage(OrgImgFilename2)
+OrgImgFilename2 <- "rgb_3band.tif"
+setwd(OrgImgPathname)
+img_ref <- suppressWarnings(readImage(OrgImgFilename2))
 # img_x_max <- dim(img_ref)[1]
 # img_y_max <- dim(img_ref)[2]
 # display(img_ref,method = "raster")
@@ -824,7 +824,7 @@ while (lnr <= n_lnr) { #plot of lnr_ref
 
 # check of building outline by means of orthoimage (small scale)
 setwd(OrgImgPathname)
-#img_ref <- readImage(OrgImgFilename2)
+img_ref <- suppressWarnings(readImage(OrgImgFilename2))
 img_x_max <- dim(img_ref)[1]
 img_y_max <- dim(img_ref)[2]
 display(img_ref,method = "raster")
@@ -1445,7 +1445,8 @@ if (cas == "4_long") {
   bn_PC <- nrow(B5_4e_4long) 
   with_northo <- 1
   soph=0 #meaning: determination of sequence is easy
-
+  n_nonortholines=0
+  n_nonortholines2=0
 } #end cas="4_long"
 #########################################################
 
@@ -1513,13 +1514,13 @@ if (cas == "100_all") {
     points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="red")
     x <- centers_PC[i,2]
     y <- centers_PC[i,3]
-    points(x-orig_x,-(y-orig_y_math),pch=18, asp=1, cex=1.3, col="red")
+    points(x-orig_x,-(y-orig_y_math),pch=18, asp=1, cex=1.3, col="white")
   } #end for-loop
   # end of check plot
 
   #loop for approximate lines
   for (n1 in vec3) {
-    browser() #observation of lines
+    #browser() #observation of lines
     cat("PC_nr=", B5_6$lnr[n1], "\n")
     theta_angle <- B5_6$theta_angle[n1]
     theta_math <- (180 - theta_angle) #theta of oriented line
@@ -1541,12 +1542,12 @@ if (cas == "100_all") {
     coef2 <- c(b2_img,a_img)
     
     if (is.finite(a_img)) {
-      abline(coef2, col="blue", lty=1, lwd=2, asp=1)
+      abline(coef2, col="white", lty=1, lwd=2, asp=1)
     }  else {
       ro_l1 <- B4$ro_pixel[lnr]
       ro_l2 <- ro_l1 + ro_1
       ro_l3 <- round(ro_l2 - orig_x)
-      lines(c(ro_l3,ro_l3),c(0, (wind_y - orig_y)),col="blue")
+      lines(c(ro_l3,ro_l3),c(0, (wind_y - orig_y)),col="red")
     } #end if-else
 
     cat("#","\n")
@@ -1559,7 +1560,7 @@ if (cas == "100_all") {
   
   if (answ == "N") {
     p_pos <- "cor_det" #correction of detected lines for cas = "100_all" 
-    #setwd(home_dir2) 
+    setwd(home_dir2) 
     source(paste(home_dir2,"/spObj/spObj_line_detection_v",v_nr,".R",sep = "")) #special object: correction of detected lines
     B5_6R4 
   } else {
@@ -2293,7 +2294,7 @@ if (cas == "nonortho_only") {
   fname10 <- paste("./data/",Img_name,"/b",bnr2,"_B5_6.txt", sep="")
   write.table(B5_6,fname10,row.names = FALSE, col.names = FALSE)
   
-  #continue by program 'plot_results_on_references.R'
+  #continue by program 'plot_results_on_references.R, Line 307, cas == "nonortho_only" '
   setwd(home_dir2)
   source(paste("plot_results_on_references_v",v_nr,".R",sep=""))
 } #end case = "nonortho_only"
@@ -2559,7 +2560,7 @@ if (cas == "extr_wd" || cas == "4_long" || cas == "100_all" ||
   
   #loop for plotting onto graph
   for (n1 in len) {
-    browser() #observation of lines
+    #browser() #observation of lines
     cat("PC_nr=", B5_6$lnr[n1], "\n")
     theta_angle <- B5_6$theta_angle[n1]
     theta_math <- (180 - theta_angle) #theta of oriented line
