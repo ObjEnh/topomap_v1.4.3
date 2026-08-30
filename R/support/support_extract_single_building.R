@@ -157,7 +157,7 @@ cat("bnr= ", bnr,"\n")
 
 #end of ## 5. find bnr2 by bnr and vice versa using a table
 
-## 6: separation of object
+## 6. separation of object
 #determination of pixels for separation
 
 
@@ -185,7 +185,7 @@ L1 <- trans_ortho() #
 # measurement of new points (results: x,y)
 #orig_y <- (-orig_y) #change to img-system (when 2. and more lines have to be determined)
 locator2() #measurement and marking of one pixel's position, includes transformation-matrix
-#end of ## 5.
+#end of ## 6.
 #########################################################################################################
 
 ##end of script 'support_extract_single_building.R'
