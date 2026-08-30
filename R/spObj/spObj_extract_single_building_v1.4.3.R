@@ -1648,107 +1648,6 @@ if (Img_name == "2025_1km_6316_560") {
       bnr2
     }
     
-    #first part
-    # if (bnr2 == 1111) { 
-    #   
-    #   #close gap 
-    #   display(is_label_1)
-    #   is_bnr2 <- is_label_1
-    #   display(is_bnr2,"raster")
-    #   #
-    #   x1 <- x_sep-gap_size
-    #   y1 <- y_sep-gap_size
-    #   x2 <- x2_sep-gap_size
-    #   y2 <- y2_sep+gap_size
-    #   
-    #   # Number of points you want along the line
-    #   n_points <- 100
-    #   
-    #   # Generate equally spaced x values between x1 and x2
-    #   x_vals <- seq(x1, x2, length.out = n_points)
-    #   
-    #   # Compute corresponding y values using linear interpolation
-    #   y_vals <- y1 + (y2 - y1) * (x_vals - x1) / (x2 - x1)
-    #   
-    #   # Combine into a data frame
-    #   line_points <- data.frame(x = x_vals, y = y_vals)
-    #   
-    #   # View the result
-    #   head(line_points)
-    #   close_size=2
-    #   line_points_pixel <- round(line_points)
-    #   line_points_pixel 
-    #   points(line_points_pixel$x,line_points_pixel$y,col="red", pch=".", cex=1.5, asp=1)
-    #   #fill gap by a line
-    #   vec = 1 : 100
-    #   
-    #   for(i in vec) {
-    #     imageData(is_bnr2)[line_points_pixel$x[i]-1,line_points_pixel$y[i]] = 1  
-    #     imageData(is_bnr2)[line_points_pixel$x[i],line_points_pixel$y[i]] = 1
-    #     imageData(is_bnr2)[line_points_pixel$x[i]+1,line_points_pixel$y[i]] = 1
-    #   }
-    #   
-    #   display(is_bnr2)
-    #   #
-    #   
-    #   # imageData(is_bnr2)[(x_sep+close_size):(x2_sep-close_size),
-    #   #                    (y_sep-close_size):(y2_sep+close_size)] = T #this fills gap
-    #   is_bnr2_label <- bwlabel(is_bnr2)
-    #   is_label_1 <- is_bnr2_label@.Data
-    #   #display(is_label_1)
-    #   display(is_label_1,"raster")
-    #   
-    #   setwd(home_dir)
-    #   f1 <- paste("./data/",Img_name,"/param_b",bnr2,sep="") 
-    #   save(plotPar, file=f1) #parameter xc, yc, r_max, alpha
-    #   coords <- data.frame(x=as.numeric(row(is_label_1)),
-    #                        y=as.numeric(col(is_label_1)), is_bnr=as.numeric(is_label_1))
-    #   coords <- coords[coords$is_bnr == 1,] #removal of pixels which do not have the label of the building part
-    #   
-    #   #calculation of new centre of object from connected components
-    #   xc <- coor_part[1,1]
-    #   yc <- coor_part[1,2]
-    #   alpha <- coor_part[1,5]*omega
-    #   r_max <- shap_part[1,6]
-    #   
-    #   #storage of plot parameter of separated object
-    #   setwd(home_dir)
-    #   plotPar <- c(xc,yc,r_max,alpha,dy_window_plot)
-    #   f1 <- paste("./data/",Img_name,"/param_b",bnr2,sep="") 
-    #   save(plotPar,file=f1) #parameter xc, yc, r_max, alpha
-    #   
-    #   #plot of PC and checkpoints (large scale)
-    #   dev.set(2)
-    #   r_max2 <- round(1.1*r_max)
-    #   plot(coords$x, coords$y, pch=16, cex=0.2,col="black",asp=1,xlim=c(xc-r_max2,xc+r_max2),
-    #        ylim=c(yc+r_max2, yc-r_max2), xlab = NULL, ylab=NULL, ann=T, main=paste("b", bnr2,
-    #                                                                                " - left",sep = ""), axes=F)
-    #   # points(xc+r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   # points(xc-r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   # points(xc-r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   # points(xc+r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   # points(xc, yc, pch = 3, cex=1.5, col = "red", asp=1) #centre of PC
-    #   #
-    #   
-    #   #generation of image
-    #   setwd(home_dir)
-    #   f <- paste("./data/",Img_name,"/b_nr",sep = "")
-    #   save(bnr2,file=f)
-    #   file1 <- paste('./data/',Img_name,'/images/b',bnr2,'_new8.tif',sep = "")
-    #   tiff(file1, width=578, height=578, units="px", bg = "white")
-    #   r_max2 <- round(1.1*r_max)
-    #   plot(coords$x, coords$y, pch=16, cex=0.2,col="black",asp=1,
-    #        xlim=c(xc-r_max2,xc+r_max2),ylim=c(yc+r_max2, yc-r_max2), 
-    #        xlab = NULL, ylab=NULL, ann= FALSE, main=paste("b", bnr2), axes=F)
-    #   # points(xc, yc, pch = 16, cex=1.5, col = "black", asp=1) #centre of PC
-    #   # points(xc+r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   # points(xc-r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   # points(xc-r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   # points(xc+r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-    #   dev.off()
-    #   cat("end of spObj_extract_single_building.R -first part",sep = "")
-    # } #end b221(first part)
-    
     #second part 
     if (bnr2 == 1112) { 
       cat("start of spObj_extract_single_building.R - second part",sep = "", "\n")
@@ -1779,11 +1678,7 @@ if (Img_name == "2025_1km_6316_560") {
            asp=1,xlim=c(xc-r_max2,xc+r_max2),ylim=c(yc+r_max2, 
                                                     yc-r_max2), xlab = NULL, ylab=NULL, ann=T, 
            main=paste("b", bnr2,sep = ""), axes=TRUE)
-      # points(xc+r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc-r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc-r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc+r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc, yc, pch = 3, cex=1.5, col = "red", asp=1) #centre of PC
+      points(xc, yc, pch = 3, cex=1.5, col = "red", asp=1) #centre of PC
       
       #generation of image
       file1 <- paste('./data/',Img_name,'/images/b',bnr2,'_new8.tif',sep = "")
@@ -1792,19 +1687,15 @@ if (Img_name == "2025_1km_6316_560") {
       plot(coords$x, coords$y, pch=16, cex=0.2,col="black",asp=1,xlim=c(xc-r_max2,xc+r_max2),
            ylim=c(yc+r_max2, yc-r_max2), xlab = NULL, ylab=NULL, ann=T, main=paste("b", bnr2,
                                                                                    sep = ""), axes=TRUE)
-      # points(xc+r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc-r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc-r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc+r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-      # points(xc, yc, pch = 3, cex=1.5, col = "red", asp=1) #centre of PC
+      points(xc, yc, pch = 3, cex=1.5, col = "red", asp=1) #centre of PC
       dev.off()
       #windows() #if necessary
       cat("end of spObj_extract_single_building.R - second part", sep = "","\n")
-    } #end of b222
+    } #end of b1112 (second part)
     n_bnr2 <- n_bnr2 + 1
-  } #end b22
+  } #end of Img_name = "2025_1km_6316_560")
 
-}
+} 
 cat("end of program 'spObj_extract_single_building.R' ",sep = "","\n")
 ################################################################################
       
