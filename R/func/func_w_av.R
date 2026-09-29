@@ -17,8 +17,10 @@ w_av <- function(ang,len) {
   theta <- rep(0,x)
   
   for (i in y) {
-    theta[i] <- ((ang[i])*pw[i])/sp
-  }
+    
+      theta[i] <- ((ang[i])*pw[i])/sp
+    
+  } #end loop i
   
   theta_av <- sum(theta)
   #return(theta_av)
