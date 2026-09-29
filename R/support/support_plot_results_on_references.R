@@ -376,8 +376,10 @@ b_all_nr <- b_all_lst$nr[!is.na(b_all_lst$nr)]
 b_all_nr
 
 #output
+setwd(home_dir)
 fname13 <- paste("./results/",Img_name,"/b_all_nrs.txt",sep="")
-write.table(b_all_nr,fname13)
+#write.table(b_all_nr,fname13)
+b_all_nr <- read.table(fname13)
 b_all_nr
 
 #loop
@@ -424,11 +426,11 @@ b_all_nr <- as.vector(b_all_nr$x)
 b_all_nr
 #
 
-display(img_extr,method="raster") #image 'extr'
+#display(img_extr,method="raster") #image 'extr'
 #loop
 #for (k in b_all_nr$x) {
 for (k in b_all_nr) {
-  #browser()
+  browser()
   cat("k=", k, "\n")
   bnr2 <- k
   fname12 <- paste("./results/",Img_name,"/b",bnr2,"_coord_adj_plot.txt",sep="")
@@ -440,11 +442,18 @@ for (k in b_all_nr) {
   
   cat("plot of building-outline","\n")
   
-  lines(b$Points_x-orig_x_extr, -b$Points_y-orig_y_extr, col="white", asp=1, 
-           type="l", lwd=2, lty=1)
+  #lines(b$Points_x-orig_x_extr, -b$Points_y-orig_y_extr, col="white", asp=1, 
+  #         type="l", lwd=2, lty=1)
   #lines(b$Points_x-orig_x_extr, b$Points_y-orig_y_extr, col="white", asp=1, 
   #       type="l", lwd=2, lty=1)
+  img_coo <- c(b$Points_x[1], -b$Points_y[1])
+  LK <- LK_from_ik() #transformation from imcoo to LK
+  print(LK)
+  #lines(LK[1,1], LK[2,1], col="white", asp=1, 
+  #     type="l", lwd=2, lty=1)
+  points(LK[1,1], LK[2,1], pch= 3, col="white", asp=1,cex=3)
 } #end loop
+
 #
 #plot on extract
 display(img_rgb, method = "raster")
@@ -856,6 +865,17 @@ len <-  c(84.0,66.4)
 theta_average <- w_av(ang_mod,len) #call of function
 cat("theta_average= ",theta_average,"degrees","\n")
 
+#data: ortholines of b19 ("2025_1km_6316_560")
+phi_deg_mod
+phi_deg_mod[2] <- phi_deg_mod[2] + 90
+phi_deg_mod[3] <- phi_deg_mod[3] + 180
+phi_deg_mod[4] <- phi_deg_mod[4] + 90
+ang_mod <- phi_deg_mod
+ang_mod
+len <- len1
+len
+theta_average <- w_av(ang_mod,len) #call of function
+cat("theta_average= ",theta_average,"degrees","\n")
 
 
 #end of script ## 11.
