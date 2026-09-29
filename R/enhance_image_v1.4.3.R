@@ -12,7 +12,7 @@ cat("version_number= ",v_nr,"\n")
 
 cat("start of program 'enhance_image.R' ", "\n")
 cat("Image name: ",Img_name,"\n")
-
+#stop("test")
 ##parameters:size of brush [pixels]
 #pixel_size2=0.09 # pixel size on the ground in [m] #orthoimage #1, #7
 size <- 5 #used in makeBrush
@@ -20,7 +20,10 @@ size <- 5 #used in makeBrush
 #pixel_size2=0.283  # pixel size on the ground in [m] #orthoimage #4
 pixel_size2=0.125 # pixel size on the ground in [m] #orthoimage #2025_1km_6316_560_1
 size_build = 7.071 #length of squared building [m]
-area_threshold = round((size_build/pixel_size2)^2) 
+#size_build = 6.325 ##length of squared building [m]
+#size_build = 5.0 ##length of squared building [m]
+area_threshold = round((size_build/pixel_size2)^2) #[pixel^2]
+area_threshold_sqm <- round(size_build^2) #area_threshold [m^2]
 size <- 5 # used in makeBrush [pel]
 shape <- 'diamond' #used in makeBrush
 w <- 2; h <- 2 #half width and height of the moving rectangular window (used in func 'thresh'),[pel]
@@ -30,7 +33,6 @@ offset <- 0.01 #thresholding offset from the average value (used in thresh)
 #instruction: calculation of area_threshold 
 #area_threshold[qm]=area_threshold[pixel]*GSD^2
 #area_threshold[pixel]=area_threshold[qm]/GSD^2
-
 ##input of orthoimage with extracted buildings
 #setwd(OrgClassResPathname)
 #library(terra)
@@ -93,7 +95,8 @@ sh=computeFeatures.shape(LCMdilaterode_t_f_lab) #compute of area and radius
 #sh<-read.table(f3)
 sh
 area_threshold #threshold for size of area, in pixels
-sh_area<-subset(sh,sh[,1]<area_threshold) #calculate objects smaller than s.area
+sh_area<-subset(sh,sh[,1] < area_threshold) #calculate objects smaller than s.area
+
 nrow(sh_area)
 n_rem <- as.integer(row.names(sh_area))
 LCM_cart_enh_building <- rmObjects(LCMdilaterode_t_f_lab,n_rem)
@@ -117,7 +120,7 @@ writeImage(LCM_cart_enh_building,paste("./data/",Img_name,"/images/LCM_cart_enh_
 
 LCM_building_gray <- channel(img2_rot, 'gray')
 display(LCM_building_gray)
-display(LCM_cart_enh_building)
+display(LCM_cart_enh_building, "raster")
 
 ##checking of remaining objects
 #LCM_bb=rgbImage(blue=LCM_building_gray, red=LCM_cart_enh_building) 
