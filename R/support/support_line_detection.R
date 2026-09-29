@@ -1677,429 +1677,49 @@ cat("alph_ind=", alph_ind, "\n")
 ## 18. digitizing of lines in enlarged orthoimage (center digitized on LCM)
 #example project title: Lundby_Bakker, Img_name: 2025_1km_6316_560
 #center of object by derived automatically from PC by sap2
-cas="nonortho_only"
-# theta_step <- 5 #step at angle [degrees]
-# cat("step at angle (theta)=",theta_step,"degrees","\n")
-# ro_step <- 5 #step in distance [pixel]
-# cat("step at distance (ro)= ",ro_step,"pixel","\n")
-# ro_rg = 3
-#extreme coordinates
-# (X_min=min(pc2$col))
-# (Y_min=min(pc2$row))
-# (X_max=max(pc2$col))
-# (Y_max=max(pc2$row))
-# 
-# ##range of ro (Dis_min, Dis_max)
-# Dis_min <- sqrt(X_min^2+Y_min^2)
-# Dis_min <- as.integer(Dis_min)
-# Dis_max <- sqrt(X_max^2+Y_max^2)
-# Dis_max <- as.integer(Dis_max)
+cas="nonortho_only" #manual digitizing
 
-# bnr2=200 #building without PC
-# xc=2256
-# yc=3744
-# dx=dy=289
-# orig_x <- xc - dx
-# orig_y <- yc- dy
-# wind_x <- xc + dx
-# wind_y <- yc + dy
-#display enlarged ortho_image and plot of PC of building outline
-# img_uds <- img_ref[orig_x:wind_x,orig_y:wind_y,1:3]
-# display(img_uds, method = "raster")
-#points(xc_img-orig_x_img,yc_img-orig_y_img,pch=3, asp=1, cex=1.3, col="green")
-#points(xc_LCM-orig_x_img+orig_x_LCM,yc_LCM+orig_y_LCM-orig_y_img,pch=3, asp=1, 
-#       cex=1.3, col="red")
 # #generate file for center points
-n_nonortholines_max=12
+stop("type number of lines in building if not 4")
+n_nonortholines_max=4 #number of nonortholines
 center_pts <- matrix(ncol=3, nrow=n_nonortholines_max) #for first line only
 center_pts <- data.frame(center_pts)
 colnames(center_pts) <- c("lnr","x","y")
 center_pts
 
-# #generate file for line parameters (theta_math, ro_math)
+##generation file for line parameters (theta_math, ro_math)
 #n_nonortholines_max=12
 B40 <- matrix(ncol=3, nrow=n_nonortholines_max)
 B40 <- data.frame(B40)
 colnames(B40) <- c("lnr","theta_angle","ro_pixel")
 B40
-#display of original classification 
-#setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/data")
-#writeImage(img2_rot,"LCM_b3_nn.jpeg", quality=95)
-#img2_rot <- readImage("LCM_b2.jpeg")
-#img2_rot <- readImage("LCM_b3_nn.jpeg") #result of classification (extract)
-#display(img2_rot,"raster")
-# mask <- img2_rot
-# print(mask)
-# colorMode(mask)=Grayscale
-# storage.mode(mask)="integer"
-# mask[mask != 1] <- NA
-# display(mask,"raster")
-# print(mask)
-# mask_302 <- mask[orig_x_img:wind_x_img, orig_y_img:wind_y_img]
-# #
-#library("terra")
-# setwd(paste(home_dir3,"/",Img_name,"/images",sep=""))
-# img_extr<- rast("img_extr.jpg") #extr (RGB-image)
-# img_extr
-# # crs(img_extr)
-# ext(img_extr)
-# # res(img_extr)
-# plot(img_extr) #flipped around x-axis
-# 
-# display(img_extr2,"raster")
-# img_extr2_uds_302 <- img_extr2[xc_LCM-dx:xc_LCM+dx,yc_LCM-dy:yc_LCM+dy]
-
-##use of img_extr.tif
-# setwd("C:/Users/Joachim/R_programs/tests/Lundby_Bakker/data/orthofoto/udpakket_GEODKO")
-# img_extr2<- rast("img_extr.tif") #extr (RGBNIR-image)
-# img_extr2
-# crs(img_extr)
-#ext(img_extr2)
-# res(img_extr)
-#plotRGB(img_extr2) 
-# e_302 <- ext(orig_EN[1,1],wind_EN[1,1],wind_EN[2,1],orig_EN[2,1]) #input UTM-coordinater
-# e_302
-# img_uds_302_terra <- crop(img_extr2,e_302)
-# plotRGB(img_uds_302_terra)
-# mask <- img_uds_302_terra[[4]]
-# mask[mask != 1] <- NA
-# plot(mask, col = "red")
-#plot(mask, col = adjustcolor("red", alpha.f = 0.75), add = TRUE)
-# class(img_uds_302_terra)
-# class(mask)
-# compareGeom(mask, img_uds_302_terra)
-# img_uds_302_terra_rgb<- c(img_uds_302_terra[[1]],img_uds_302_terra[[2]],img_uds_302_terra[[3]])
-# plotRGB(img_uds_302_terra_rgb)
-# img_uds_302_terra_rgb
-##store
-#setwd(home_dir4)
-#f1="img_rgb_302.tif"
-#f2="mask_302.tif"
-#writeRaster(img_uds_302_terra_rgb,f1,overwrite = TRUE)
-#writeRaster(mask,f2, overwrite=TRUE)
-#img_uds_302 <- rast(f1)
-# mask_302_EBI <- readImage(f2)
-# mask_302_EBI
-#f1="img_rgb_302.tif"
-#img_rgb_302 <- readImage(f1)
-#imageData(img_302_cover)[,,1]
-#imageData(img_302_cover)[,,1] < round(imageData(img_302_cover)[,,1]/256)
-## Normalize to 0–1
-# m1 <- imageData(mask_302_EBI)
-# m1 <- (m1 - min(m1, na.rm=TRUE)) / (max(m1, na.rm=TRUE) - min(m1, na.rm=TRUE))
-# m2 <- imageData(img_rgb_302)[,,2]
-# m2 <- (m2 - min(m2, na.rm=TRUE)) / (max(m2, na.rm=TRUE) - min(m2, na.rm=TRUE))
-# m3 <- imageData(img_rgb_302)[,,3]
-# m3 <- (m3 - min(m3, na.rm=TRUE)) / (max(m3, na.rm=TRUE) - min(m3, na.rm=TRUE))
-# imageData(mask_302_EBI) <- m1
-# imageData(img_rgb_302)[,,2] <- m2
-# imageData(img_rgb_302)[,,3] <- m3
-#img_rgb_302
-#display(img_rgb_302,"raster")
-#display(img_rgb_302)
-# mask_302_EBI
-# display(mask_302_EBI,"raster")
-#plotRGB(img_uds_302_terra_rgb2)
-#
-# terra_to_EBImage <- function(r) {
-#   vals <- values(r)
-#   img <- array(vals, dim = c(nrow(r), ncol(r), nlyr(r)))
-#   img <- img[nrow(r):1, , ]  # flip
-#   img <- img / max(img, na.rm = TRUE)
-#   Image(img, colormode = "Color")
-# }
-# 
-# b302_EBImage <- terra_to_EBImage(img_uds_302_terra_rgb2)
-# print(b302_EBImage)
-# display(b302_EBImage,"raster")
-#
-# setwd(home_dir4)
-# f1="img_rgb_302.tif"
-# img_rgb_302 <- readImage(f1)
-#imageData(img_302_cover)[,,1]
-#imageData(img_302_cover)[,,1] < round(imageData(img_302_cover)[,,1]/256)
-## Normalize to 0–1
-# m1 <- imageData(img_rgb_302)[,,1]
-# m1 <- (m1 - min(m1, na.rm=TRUE)) / (max(m1, na.rm=TRUE) - min(m1, na.rm=TRUE))
-# m2 <- imageData(img_rgb_302)[,,2]
-# m2 <- (m2 - min(m2, na.rm=TRUE)) / (max(m2, na.rm=TRUE) - min(m2, na.rm=TRUE))
-# m3 <- imageData(img_rgb_302)[,,3]
-# m3 <- (m3 - min(m3, na.rm=TRUE)) / (max(m3, na.rm=TRUE) - min(m3, na.rm=TRUE))
-# imageData(img_rgb_302)[,,1] <- m1
-# imageData(img_rgb_302)[,,2] <- m2
-# imageData(img_rgb_302)[,,3] <- m3
-# img_rgb_302_EBI <- img_rgb_302
-# display(img_rgb_302_EBI,"raster")
-#display(img_rgb_302)
-#combination mask/classification for b302
-#display(mask,"raster")
-# result <- ifel(mask>0, mask,img_uds_302_terra_rgb)
-# result
-# plotRGB(result)
-#
-# result2 <- cover(mask,img_uds_302_terra)
-# plotRGB(result2)
-# setwd(home_dir4)
-# #writeRaster(result2,"b302_result_cover.tif",overwrite = TRUE)
-# result_b302 <- rast("b302_result_cover.tif")
-# plotRGB(result_b302)
-#result_b302
-#conversion to EBImage -format
-#result_mat <- as.matrix(result_b302, wide = TRUE)
-## Normalize to 0–1
-#m1 <- (m1 - min(m1, na.rm=TRUE)) / (max(m1, na.rm=TRUE) - min(m1, na.rm=TRUE))
-# result_mat <- (result_mat - min(result_mat, na.rm=TRUE)) / (max(result_mat, na.rm=TRUE) - min(result_mat, na.rm=TRUE))
-
-# EBImg_b302 <- Image(result_mat)
-# print(EBImg_b302)
-# display(EBImg_b302)
-# display(EBImg_b302,"raster")
-#########################################
-# terra_to_EBImage <- function(r) {
-#   vals <- values(r)
-#   img <- array(vals, dim = c(nrow(r), ncol(r), nlyr(r)))
-#   img <- img[nrow(r):1, , ]  # flip
-#   img <- img / max(img, na.rm = TRUE)
-#   Image(img, colormode = "Color")
-# }
-
-# b302_EBImage <- terra_to_EBImage(result_b302)
-# print(b302_EBImage)
-# display(b302_EBImage,"raster")
-############################################
-# library(terra)
-# library(EBImage)
-# setwd(home_dir4)
-# r <- rast("b302_result_cover.tif")  # must have 3 layers (R, G, B)
-# r<- img_uds_302_terra
-# plotRGB(r)
-# nlyr(r)  # should be 3
-# # Extract values as matrix
-# vals <- values(r)
-# vals
-# # Get dimensions
-# nrow <- nrow(r)
-# ncol <- ncol(r)
-# 
-# # Convert to array (rows, cols, channels)
-# img_array <- array(vals, dim = c(nrow, ncol, 3))
-# img_array <- img_array[nrow:1, , ]
-# img_array <- img_array / max(img_array, na.rm = TRUE)
-# img <- Image(img_array, colormode = "Color")
-# display(img)
-# 
-
-
-
-#############################################
-# LCM_b3_nn <- readImage("LCM_b3_nn.jpeg")
-# LCM_b3_nn
-# #LCM_b3_nn <- as.integer(LCM_b3_nn)
-# #display(LCM_b3_nn,"raster", col=pal3)
-# display(LCM_b3_nn,"raster")
-# # library("terra")
-# # LCM_b_terra <- rast("LCM_b3_nn.jpeg")
-# # LCM_b_terra
-# # mask <- LCM_b_terra
-# # plot(mask, col = pal3)
-# #mask <- LCM_30_attr_extr_b
-# mask <- LCM_b3_nn
-# mask[mask != 1] <- NA
-# plotRGB(img_extr)
-# plot(mask, col = adjustcolor("red", alpha.f = 0.75), add = TRUE)
-# plot(mask)
-# mask_object <- mask
-# #uds <- img_ref[orig_x : wind_x,orig_y:wind_y,1:3]
-# #display(img_uds, method = "raster")
-# orig_E #560000; 
-# orig_N #6316600
-# wind_E #560500
-# wind_N #6316200
-# 
-# e <- ext(orig_E,wind_E,wind_N,orig_N)
-# e
-# #img_extr <- crop(img,e)
-# mask_object <- crop(mask,e)
-# #
-# setwd(paste(home_dir,"/data/",Img_name,"/images",sep=""))
-# f5 <- "img_uds_302.tif"
-# img_uds_class_302 <- rast(f5)
-# plot(img_uds_class_302,col="red")
-# 
-# plot(img_uds_class_302, col = adjustcolor("red", alpha.f = 0.75), add = TRUE)
-# #input colour image of test area(img_extr)
-# img_extr <- rast("img_extr.jpg")
-# str(img_extr)
-# plotRGB(img_extr)
-# 
-# e_302 <- ext(orig_EN[1,1],wind_EN[1,1],wind_EN[2,1],orig_EN[2,1])
-# e_302
-# img_uds_302_terra <- crop(img_extr,e_302)
-# plotRGB(img_uds_302_terra)
-# plot(img_uds_class_302, col = adjustcolor("red", alpha.f = 0.75), add = TRUE)
-# #
-# #repeat { #stop by 'esc'
-# plotRGB(img_uds_302_terra)
-#   #Sys.sleep(0.5)
-#   
-#   #plotRGB(img_uds_302_terra)
-# plot(img_uds_class_302, col = "red", add = TRUE)
-# plot(img_uds_class_302, col = adjustcolor("red", alpha.f = 0.75), add = TRUE)
-#   #Sys.sleep(0.3)
-# #}
-# 
-# plotRGB(img_uds_302_terra)
-# #options(digits=8)
-
-##plot img_uds_object
-#blinking mode
-# repeat { #stop by 'esc'
-#   plotRGB(img_uds_302)
-#   Sys.sleep(0.6)
-#   
-#   plotRGB(img_uds_302)
-#   plot(mask, col = "red", add = TRUE)
-#   Sys.sleep(0.6)
-# }
-# #plotted mode
-# plotRGB(img_uds_302)
-# plot(mask, col = "red", add = TRUE)
-##img_extr 
-##use of img_extr.tif
-# setwd(home_dir4)
-#getwd()
-# img_302_cover <- readImage("b302_result_cover.tif")
-# img_302_cover_EBI <- img_302_cover[,,-4]
-# img_302_cover_EBI
-#
-#blinking mode
-# repeat { #stop by 'esc'
-#   plotRGB(img_uds_302)
-#   Sys.sleep(0.6)
-#   
-#   plotRGB(img_uds_302)
-#   plot(mask, col = "red", add = TRUE)
-#   Sys.sleep(0.6)
-# }
-#imageData(img_302_cover)[,,1]
-#imageData(img_302_cover)[,,1] < round(imageData(img_302_cover)[,,1]/256)
-## Normalize to 0–1
-# m1 <- imageData(img_302_cover_EBI)[,,1]
-# m1 <- (m1 - min(m1, na.rm=TRUE)) / (max(m1, na.rm=TRUE) - min(m1, na.rm=TRUE))
-# m2 <- imageData(img_302_cover_EBI)[,,2]
-# m2 <- (m2 - min(m2, na.rm=TRUE)) / (max(m2, na.rm=TRUE) - min(m2, na.rm=TRUE))
-# m3 <- imageData(img_302_cover_EBI)[,,3]
-# m3 <- (m3 - min(m3, na.rm=TRUE)) / (max(m3, na.rm=TRUE) - min(m3, na.rm=TRUE))
-# imageData(img_302_cover_EBI)[,,1] <- m1
-# imageData(img_302_cover_EBI)[,,2] <- m2
-# imageData(img_302_cover_EBI)[,,3] <- m3
-# img_302_cover_EBI
-# display(img_302_cover_EBI,"raster")
-#display(img_302_cover)
-#
-#setwd(home_dir4)
-# img_302_class<- readImage("img_uds_302.tif") #b302_classification
-# display(img_302_class,"raster")
-
-##blinking mode with EBImage images
-# repeat { #stop by 'esc'
-#   display(img_rgb_302_EBI,"raster")
-#   Sys.sleep(0.6)
-#   
-#   display(img_rgb_302_EBI,"raster")
-#   display(mask_302_EBI,"raster")
-#   Sys.sleep(0.6)
-# }
-
-# display(img_rgb_302_EBI,"raster")
-# display(mask_302_EBI,"raster")
-# display(img_302_cover_EBI,"raster")
-##################################################
-
-# repeat { #stop by 'esc'
-#   plotRGB(img_uds_302)
-#   Sys.sleep(0.6)
-#   
-#   plotRGB(img_uds_302)
-#   plot(mask, col = "red", add = TRUE)
-#   Sys.sleep(0.6)
-# }
-################################################################################
-#setwd(home_dir4)
-#f=paste(home_dir4,"/uds_b",bnr2,"_class_color.tif",sep="")
-# display(uds_b6_combi_class_color,"raster")
-# #store/read
-# writeImage(uds_b6_combi_class_color,f)
-#readImage(uds_b17_combi_class_color,f)
+#bnr2=19
 setwd(home_dir4)
 f2 <- paste("uds_b",bnr2,"_combi_class_color.rds",sep = "") 
 f2
-#combi_data <- readRDS("uds_b16_combi_class_color.rds")
 combi_data <- readRDS(f2)
 combi_data
-#display(combi_data,"raster")
 display(res_combi,"raster")
 display(img_uds,method = "raster")
-#uds_b13_combi_class_color <- readImage(f)
-#display(uds_b13_combi_class_color,"raster")
-#display(img_uds,method = "raster")
-#display(combi_data,"raster")
-#display(class_orig_b7_color3,"raster")
 
 #blinking mode
-# repeat { #stop by 'esc'
-#   display(img_uds,method = "raster")
-#   Sys.sleep(0.6)
-# 
-#   display(uds_b6_combi_class_color,"raster")
-#   Sys.sleep(0.6)
-# }
-
-# Combine into a multi-frame image
-#blink <- combine(img_uds, uds_b6_combi_class_color)
-#display(blink, method = "browser", delay = 0.5)
-# Combine frames
-#blink <- combine(rgb, mask_red)
-
-# Set delay (in seconds per frame)
-# attr(blink, "delay") <- 0.5
-# 
-# # Display
-# display(blink, method = "browser")
-# display(blink, all = TRUE)
-# for (i in 1:20) {
-#   display(img_uds)
-#   Sys.sleep(0.8)
-#   
-#   display( uds_b6_combi_class_color)
-#   Sys.sleep(0.8)
-# }
-#dev.list()
-#dev.new()
-#dev.set(2)
-
-for (i in 1:5) {
-  display(img_uds, method = "raster")
-  Sys.sleep(2.8)
-  
-  #display(uds_b13_combi_class_color, method = "raster")
-  #display(combi_data,"raster")
+repeat { #stop by 'esc'
+  display(img_uds,method = "raster")
+  Sys.sleep(0.6)
   display(res_combi,"raster")
-  Sys.sleep(2.8)
+  Sys.sleep(0.6)
 }
 
-#display(uds_b12_combi_class_color,"raster")
 display(res_combi,"raster")
 display(img_uds,method = "raster")
 options(digits=8)
-n_lines <- readline("type number of lines: ")
-n_lines <- as.integer(n_lines)
+n_lines <- n_nonortholines_max
 vec = 1 : n_lines
 vec
-##measurements
+
+## measurements
 #function calc_param_coor
 calc_param_coor <- function(i,B40,center_pts) { 
-  #ind <- readline("type index: ") #input of index for matrix 'B40'
   cat("i= ", i,"\n")
   #browser()
   ind <- i
@@ -2118,57 +1738,23 @@ calc_param_coor <- function(i,B40,center_pts) {
     theta_img <- theta_img + 180
   }
   
-  #lnr
-  #B40[lnr,2] <- theta_img
-  # theta_ind <- round(theta_img/theta_step) + 1
-  # theta_ind # theta_index
-  # cat("theta_ind=", theta_ind, "\n")
-  
-  ## calculation of ro_ind using theta_index and one measured point
-  #theta_ind
   x=round(((dir_meas$x[1]+dir_meas$x[2])/2)+orig_x_img,digits=2) #point (mean, img_system, small)
-  #cat("x= ",x,"\n")
   y=round(((dir_meas$y[1]+dir_meas$y[2])/2)+orig_y_img, digits=2) #point (mean, img_system, small) check!
-  #cat("y= ",y,"\n")
   
-  #plot in image (large scale)
+  ## plot in image (large scale)
   points(x-orig_x_img,y-orig_y_img,pch=16, asp =1, cex=1,asp=1, col="green") #large scale
-  
-  #plot in image (small scale)
-  #points(x,y,pch=16, asp =1, cex=1,asp=1, col="red") #small scale
-  
-  #store center of line in file
-  # n_nonortholines_max=30
-  # center_pts <- matrix(ncol=3, nrow=n_nonortholines2) #for first line only
-  # center_pts <- data.frame(center_pts)
-  # colnames(center_pts) <- c("lnr","x","y")
-  #center_pts
-  # ind <- readline("type index: ") #input of index for matrix 'center_pts'
-  # ind <- as.integer(ind)
-  # lnr<-ind
   center_pts[ind,1] <- lnr
-  #center_pts[ind,1] <- i
   center_pts[ind,2] <- x
   center_pts[ind,3] <- y
   center_pts #center_pts of lines
-  # theta_img = (theta_ind - 1) * theta_step 
   theta_math = 180 - theta_img
   theta_math_arc=theta_math/omega
   y <- -y #change to math_system
-  #y
   ro_math <- round(x*cos(theta_math_arc) + y*sin(theta_math_arc),digits=1)
-  #ro_math 
-  #ro_ind <- round((-ro_math - ro_1)/ro_step + 1) #test
-  #ro_ind <- round((ro_math - ro_1)/ro_step + 1)
-  #cat("ro_index= ", ro_ind, "\n")
   theta_img
-  # B40[lnr,2] <- round(theta_img,digits=3)
-  # B40[lnr,3] <- ro_math #sign can be different
-  #B40[ind,2] <- round(theta_img,digits=3)
   B40[ind,2] <- round(theta_math,digits=3) #new
   B40[ind,3] <- ro_math #sign can be different
   B40
-  #param_coo <- list(B40,center_pts)
   return(list(B40 = B40, center_pts = center_pts))
 } #end function "calc_param_coor"
 
@@ -2178,46 +1764,18 @@ center_pts
 vec
 
 for (i in vec) {  
-  #param_coo <- calc_param_coor(i)
-  param_coo <- calc_param_coor(i, B40, center_pts)
+  param_coo <- calc_param_coor(i, B40, center_pts) #call of function
   B40 <- param_coo$B40
   center_pts <- param_coo$center_pts
 } #end loop i
 
-#param_coo <- calc_param_coor()
-#param_coo <- res
-# B40 <- param_coo[[1]]
-# B40
-# center_pts <- param_coo[[2]]
-# center_pts
-## measure next line at #2091
-################################################################################
-
-##search with theta_ind and ro_ind in B4
-#automated solution
-# ro_rg2=3 #range of search
-# theta_img_r5 <- (theta_ind - 1)*theta_step
-# ro_img_r <- (ro_ind - 1)*ro_step + ro_1
-# idx <- which(B4$theta_angle == theta_img_r5 & B4$ro_pixel %in% (ro_img_r-ro_rg2):(ro_img_r+ro_rg2))
-# if (length(idx) == 0) {
-#   idx <- NA_integer_   # force NA if no match
-# }
-# print(idx)
-# i <- idx
-# cat("i= ",i,"\n")
-# lnr_nonortho <- i
-# cat("lnr_nonortho= ",lnr_nonortho,"\n")
-# lnr_nonortho
-# ind
-# center_pts[ind,1] <- lnr_nonortho
-#test
 center_pts2 <- center_pts
 center_pts2_clean <- na.omit(center_pts2)
 center_pts2_clean
 n_nonortholines <- nrow(center_pts2_clean)
 center_pts <- center_pts[1:n_nonortholines,]
 center_pts
-#center_pts <- center_pts[-5,]
+
 #store
 setwd(home_dir3)
 f6=paste("./",Img_name,"/b",bnr2,"_center_pts.txt",sep="")
@@ -2231,24 +1789,13 @@ center_pts
 #plot of measured lines onto image extract
 B40 <- B40[1:n_nonortholines,]
 B40
-#names(B40) <- c("lnr","theta_math","ro_math")
-#colnames(B40) <- c("lnr","theta_math","ro_math","theta_angle","ro_pixel")
-#########################################
-##plot of lines in uds
+n_nonortholines <- n_nonortholines_max
 vec <- 1:n_nonortholines
+
 for (i in vec) { 
   lnr=i #subject of change (manual operation)
   theta_math=B40[lnr,2]
-  #theta_math=-B40[lnr,2] #preliminary changed, to be removed
   ro_math=B40[lnr,3]
-  # B40[lnr,1] <- lnr
-  # B40[lnr,2] <- theta_math 
-  # B40[lnr,3] <- ro_math
-  # if (theta_math >= 180) {
-  #   theta_math <- theta_math - 180  
-  # }
-  # 
-  # cat("theta_math= ", theta_math,"\n")
   a <- -1/tan(theta_math/omega)
   cat("a=",a,"\n")
   x_m <- center_pts[lnr,2]
@@ -2259,7 +1806,6 @@ for (i in vec) {
   b <- round(p2/sin(theta_math/omega),digits=2)
   cat("b= ", b, "\n")
   coef = c(b,a)
-  
   #calculation of intercept (b2) for image-extract
   orig_y_math <- (-orig_y_img) #change to math-system
   b_math <- b
@@ -2276,76 +1822,17 @@ for (i in vec) {
     abline(coef2, col="red", lty=1, lwd=2, asp=1)
   } else {
     ro_l1 <- abs(B40$ro_pixel[lnr])
-    #ro_l3 <- round(ro_l1 - orig_x, digits=1)
     ro_l3 <- round(ro_l1 - orig_x_img, digits=2)
-    #lines(c(ro_l3,ro_l3),c(0,wind_y-orig_y),col="red",lty=1,lwd=1.5,asp=1)
     lines(c(ro_l3,ro_l3),c(0,wind_y_img-orig_y_img),col="red",lty=1,lwd=1.5,asp=1)
   } #end if-else
+  
 } #end for i-loop
 #end plot of lines
 
-##check with reference 'img_uds'
-#plotRGB(img_uds_302)
-#plot(mask, col = "red", add = TRUE)
-#display(img_rgb_302_EBI,"raster")
-# display(img_uds,"raster")
-# vec <- 1:n_nonortholines
-# for (j in vec) { 
-#   lnr=j #subject of change (manual operation)
-#   theta_math=(-B40[lnr,2])
-#   ro_math=B40[lnr,3]
-#   # B40[lnr,1] <- lnr
-#   # B40[lnr,2] <- theta_math 
-#   # B40[lnr,3] <- ro_math
-#   # if (theta_math >= 180) {
-#   #   theta_math <- theta_math - 180  
-#   # }
-#   # 
-#   # cat("theta_math= ", theta_math,"\n")
-#   a <- -1/tan(theta_math/omega)
-#   cat("a=",a,"\n")
-#   x_m <- center_pts[lnr,2] #coordinates in img_system
-#   y_m <- center_pts[lnr,3] #coordinates in img_system
-#   y_math <- (-y_m) #change to math_system
-#   p2 <- round(x_m*cos(theta_math/omega) + y_math*sin(theta_math/omega), digits=2)
-#   cat("p2= ", p2, "\n")
-#   b <- round(p2/sin(theta_math/omega),digits=2)
-#   cat("b= ", b, "\n")
-#   coef = c(b,a)
-  
-##calculation of intercept (b2) for image-extract
-#   setwd("C:/Users/Joachim/R_programs/topomap/topomap_v1.4.3/data/2025_1km_6316_560/images")
-#   f1 <- "img_extr.jpg"
-#   img_extr <- readImage(f1)
-#   display(img_extr,method="raster")
-#   orig_y_extr_math <- (-orig_y_extr) #change to math-system
-#   b_math <- b
-#   y1 <- a * orig_x_extr + b_math
-#   b3_math <- y1 - orig_y_extr_math
-#   cat("b3_math=", b3_math, "\n")
-#   
-#   #change to image-system
-#   b3_img <- round(-b3_math, digits = 2)
-#   a_img <- (-a)
-#   coef3 <- c(b3_img,a_img)
-#   
-#   if (is.finite(a_img) && is.finite(b3_img)) {
-#     abline(coef3, col="blue", lty=1, lwd=2, asp=1)
-#   } else {
-#     ro_l1 <- abs(B40$ro_pixel[lnr]) #change of sign 
-#     ro_l3 <- round(ro_l1 - orig_x_img, digits=2)
-#     lines(c(ro_l3,ro_l3),c(0,wind_y_img-orig_y_img),col="red",lty=1,lwd=1.5,asp=1)
-#   } #end if-else
-# } #end for j-loop
-#end plot of lines
-#################################################
-#B4 <- B40
 B4 <- matrix(nrow=n_nonortholines,ncol=7)
 B4[,1:7] <- 0
-#head(B4)
 B4 <- data.frame(B4)
 names(B4) <- c("lnr", "theta_index", "ro_index", "n", "theta_angle","ro_pixel","n_pixel")
-#head(B4)
 B4[1:n_nonortholines,1] <- B40[1:n_nonortholines,1]
 B4[1:n_nonortholines,5:6] <- B40[1:n_nonortholines,2:3]
 B4
@@ -2356,7 +1843,6 @@ write.table(B4,f6)
 #read
 B4 <- read.table(f6)
 B4
-#
 #checking
 n_nonortholines <- nrow(B4)
 B40 <- matrix(ncol=3, nrow=n_nonortholines)
@@ -2367,7 +1853,7 @@ B40[1:n_nonortholines,1] <- B4[1:n_nonortholines,1]
 B40[1:n_nonortholines,2:3] <- -B4[1:n_nonortholines,5:6] #changed to - due to convert to orthoimg-coordinate-system
 B40
 center_pts
-cas="nonortho_only"
+cas="nonortho_only" #(=manually)
 cat("continue with 'line_detection.R', line 1818","\n")
 
 #end of script ## 18.
@@ -2483,7 +1969,7 @@ theta_img
 B40[lnr,2] <- round(theta_img,digits=2)
 B40[lnr,3] <- ro_math #sign can be different
 B40
-# measure next line at #1965
+# measure next line at #2425
 ################################################################################
 
 ##search with theta_ind and ro_ind in B4
