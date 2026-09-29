@@ -114,17 +114,22 @@ LCM_enh_b <- 1 - LCM_enh_b #option: change to negative
 dim(LCM_enh_b)
 extr_x_max <- dim(LCM_enh_b)[1]
 extr_y_max <- dim(LCM_enh_b)[2]
-cat("do you want to digitze centre of object ?","\n") #for example, if a building has no PC or object is not mapped (smaller than area_threshold)
-#manual digitizing of object center
-answ2 <- readline("type Y or N: ") #
 
-if (answ2 == "Y") { 
+cat("select manual (M) or automated (A) generation of vectors","\n")
+answ7 <- readline("type M or A: ")
+
+if (answ7=="M") {
+cat("do you want to digitze centre of object ?","\n") #for example, if a building has no PC or object is not mapped (e.g., smaller than area_threshold)
+#manual digitizing of object center
+answ2 <- readline("type Y or N: ") 
+
+  if (answ2 == "Y") { 
   
   cat("select branch 1: LCM or 2: orthoimage")
   answ6 <- readline("type branch-nr:  ")
   #stop("determine parameter xc,yc from file shap2, go to line ")
   
-  if (answ6 == "1") {
+    if (answ6 == "1") {
     # use of LCM
     cat("digitize center of building in enhanced LCM","\n")
     loc <- locator(1) #digitize center of object in LCM_extr
@@ -319,21 +324,21 @@ if (answ2 == "Y") {
     combi_data[[1]]
     res_combi <- combi_data[[1]]
     display(res_combi,"raster")
-    cat("select manual (M) or automated (A) generation of vectors","\n")
-    answ7 <- readline("type M or A: ")
-    
-    if (answ7=="M") {
+    # cat("select manual (M) or automated (A) generation of vectors","\n")
+    # answ7 <- readline("type M or A: ")
+    # 
+    # if (answ7=="M") {
       cat("continue with support_line_detection.R ##18 (manual determination in LCM_extr","\n")
       cat("and detect lines by digitizing two points per line","\n")
       setwd(home_dir2)
       source(paste("./support/support_line_detection.R", sep=""))
-    } #end answ6="1" 
+    #} #end answ7="M" 
     
-    if (answ7=="A") {
-      cat("continue with 'line_detection.R' ","\n")
-      setwd(home_dir2)
-      source(paste("line_detection_v",v_nr,".R", sep=""))
-    } #end answ6="1" 
+    # if (answ7=="A") {
+    #   cat("continue with 'line_detection.R' ","\n")
+    #   setwd(home_dir2)
+    #   source(paste("line_detection_v",v_nr,".R", sep=""))
+    # } #end answ7="A"
     
     ##used approach, which maintains full color image
     #library(EBImage)
@@ -374,9 +379,9 @@ if (answ2 == "Y") {
     b3_combi_R <- b3_combi[,,1]
     str(b3_combi_R)
     
-  } #end of manual generation of vectors (answ7)
+  } #end of manual generation of vectors (answ6="1")
   ################################################################################  
-    if (answ6 == "2") {
+  if (answ6 == "2") {
       #use of orthoimage
       #derivation of "OrgImgFilename2"
       library("terra")
@@ -387,7 +392,7 @@ if (answ2 == "Y") {
       img_rgb <- c(img[[1]],img[[2]],img[[3]])
       #head(img_rgb)
       #rm(img)
-      plot(img_rgb)
+      #plot(img_rgb)
       setwd(OrgImgPathname)
       #writeRaster(img_rgb, "rgb_3band.tif", datatype="INT1U", overwrite=TRUE)
       f4 <- "rgb_3band.tif"
@@ -397,6 +402,9 @@ if (answ2 == "Y") {
       #library("EBImage")
       img3_rgb <- readImage(f4)
       display(img3_rgb) #see at "Viewer"
+      stop("read manually center point coordinates and type coordinates")
+      xc_img <- 3525 #b6
+      yc_img <- 3764 
       cat("x_obj_centre= ",xc_img,"\n")
       cat("y_obj_centre= ",yc_img,"\n")
       #points(xc_img, yc_img,pch=3, asp=1, cex=1.0, col="red")
@@ -434,17 +442,21 @@ if (answ2 == "Y") {
       display(img_uds,method = "raster")
       #display(img_uds,method = "browser") #enables zooming
       points(xc_img-orig_x_img,yc_img-orig_y_img,pch=3, asp=1, cex=1.3, col="red")
-    
+    } #end of answ6="2" (manual digitizing of object)
     
       cat("continue with 'support_line_detection.R ##18 (digitized in LCM_extr) or 
           ##19.(digitized in orthoimage)' ","\n")
       cat("and detect lines by digitizing two points per line","\n")
       setwd(home_dir2)
       source(paste("./support/support_line_detection.R", sep="")) 
-    } #end of manual generation of vectors (answ7)
-  } #end of answ6="2"
- 
+#} #end of manual generation of vectors (answ7)
+    } #end of answ2="2" (manual digitizing of object)
+#end of manual mode 
 ##enhancement of raster image
+} #end of manual generation of vectors (answ7="M")
+
+if (answ7 == "A") { 
+#continue of automatic mode
 LCM_enh_b_t <- EBImage::thresh(LCM_enh_b,2,2,0.01) #thresholding -> white outlines
 display(LCM_enh_b_t, method="raster")
 LCM_enh_b_t_f <- fillHull(LCM_enh_b_t)
@@ -570,10 +582,10 @@ r_max2 <- round(1.1*r_max)
 #r_max2 <- round(1.3*r_max) #new
 plot(coords$x,coords$y,pch=16,cex=0.2,col="black",asp=1,xlim=c(xc-r_max2,xc+r_max2),ylim=c(yc+r_max2,yc-r_max2),xlab=NULL,ylab=NULL,ann=T,main=paste("b",bnr2),axes=TRUE)
 #plot(coords$x,coords$y,pch=16,cex=0.2,col="black",asp=1,xlim=c(1,1887),ylim=c(2557,1),xlab=NULL,ylab=NULL,ann=FALSE,main=paste("b",bnr2),axes=TRUE) #small scale
-points(xc+r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-points(xc-r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-points(xc-r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
-points(xc+r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
+# points(xc+r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
+# points(xc-r_max, yc+r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
+# points(xc-r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
+# points(xc+r_max, yc-r_max, pch=16, cex=1.5, col="black", asp=1) #point for scaling
 points(xc, yc, pch = 3, cex=1.5, col = "red", asp=1) #centre of PC
 #
 plotPar[5] <- abs(par("usr")[4] - par("usr")[3])
@@ -691,10 +703,17 @@ fname2 <- paste("./data/",Img_name,"/idxy_LCM_b",bnr2,".csv", sep="") #image
 write.table(idxy, fname2,  sep= " ", row.names=T) ##output of pixel cluster for one building
 #end of output
 
+# if (answ7=="A") {
+#   cat("continue with 'line_detection.R' ","\n")
+#   setwd(home_dir2)
+#   source(paste("line_detection_v",v_nr,".R", sep=""))
+} #end answ7="A" 
+  
 cat("end of script 'extract_single_building.R' ","\n") 
 cat("continue with 'line_detection.R' ","\n")
 setwd(home_dir2)
 source(paste("line_detection_v",v_nr,".R", sep=""))
+
 ###################################################################################
 
 
