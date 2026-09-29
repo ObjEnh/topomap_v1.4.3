@@ -43,5 +43,17 @@ if (Img_name == "ISPRS4") {
 } #end ISPRS4
 
 ################################################################################
+#if (Img_name == "2025_1km_6316_560") { 
+  
+  ##bNA
+  
+  # if (bnr2 == 0 && p_pos == "cor_theta_av2") { 
+  #   theta_average2 <- w_av(ang2,len2) #call of function
+  #   theta_av2_mod <- theta_average2
+  #   theta_av2_mod 
+  # } #end if
+ 
+#} #end 2025_1km_6316_560
 
 ##end of 'spObj_intersect_corner_points.R'
+################################################################################
