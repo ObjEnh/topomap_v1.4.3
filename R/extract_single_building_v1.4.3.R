@@ -449,7 +449,6 @@ answ2 <- readline("type Y or N: ")
       cat("and detect lines by digitizing two points per line","\n")
       setwd(home_dir2)
       source(paste("./support/support_line_detection.R", sep="")) 
-#} #end of manual generation of vectors (answ7)
     } #end of answ2="2" (manual digitizing of object)
 #end of manual mode 
 ##enhancement of raster image
