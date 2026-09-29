@@ -72,6 +72,33 @@ if (Img_name == "2025_1km_6316_560") {
     b0_2
   } # end of correction b20
   
+  #b21
+  #corrections: b20
+  if (bnr2 == 20 && cas == "nonortho_only") { 
+    #corrections: b21
+    #change 
+    intsec_linepair_vertex_coord2
+    # intsec_linepair_vertex_coord2[1,2]=-886.7
+    # intsec_linepair_vertex_coord2[2,2]=-886.7
+    # intsec_linepair_vertex_coord2[3,2]=-790.4
+    # intsec_linepair_vertex_coord2[4,2]=-790.4
+    # intsec_linepair_vertex_coord2[5,2]=-886.7
+    intsec_linepair_vertex_coord2 <- intsec_linepair_vertex_coord2[1:(n_nonortholines+1),]
+    intsec_linepair_vertex_coord2
+    
+    
+    b0_2
+    b0_2$xy[1] <- intsec_linepair_vertex_coord2[1,2]
+    b0_2$xy[2] <- intsec_linepair_vertex_coord2[1,3]
+    b0_2$xy[3] <- intsec_linepair_vertex_coord2[2,2]
+    b0_2$xy[4] <- intsec_linepair_vertex_coord2[2,3]
+    b0_2$xy[5] <- intsec_linepair_vertex_coord2[3,2]
+    b0_2$xy[6] <- intsec_linepair_vertex_coord2[3,3]
+    b0_2$xy[7] <- intsec_linepair_vertex_coord2[4,2]
+    b0_2$xy[8] <- intsec_linepair_vertex_coord2[4,3]
+    b0_2
+  } # end of correction b21
+  
 } #end of orthoimage "2025_1km_6316_560"
 
 ##end of script 'spObj_plot_results_on_references.R'
