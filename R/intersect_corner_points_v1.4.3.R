@@ -430,7 +430,7 @@ if (cas == "100_all+nonortho") {
   }
   
   dev_theta <- abs(theta_av_mod - theta_ref_mod)
-  
+  cat("dev_theta= ", dev_theta,"\n")
   if (dev_theta > thr_theta_av) {
     cat("theta_av deviates too much from theta_ref:", dev_theta, "degree", "\n")
     p_pos = "cor_theta_av"
