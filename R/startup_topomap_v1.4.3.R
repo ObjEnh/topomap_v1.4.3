@@ -145,7 +145,7 @@ if (Img_name == "2025_1km_6316_560") {
   # OrgGtsPathname <- paste(home_dir,"/data",sep = "")
   # OrgGtsFilename <- "GTS_top_mosaic_09cm_area4_600x813.tif" #pixel size on ground=0.28305m
 
-} #end of orthoimage "ISPRS4"
+} #end of orthoimage "2025_1km_6316_560"
 
 #
 #setwd(home_dir3)
@@ -164,7 +164,7 @@ LCM_extr
 plot(LCM_extr, col=pal3)
 #
 
-##setting of parameters
+##setting of overall parameters
 proc_mode <- "NA" #mode of processing
 omega=180/pi
 n_long_PCs <- 1 #number of pixel clouds (PCs) 
