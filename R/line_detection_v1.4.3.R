@@ -726,7 +726,7 @@ B5_4_ord
 # img3_rgb <-readImage(f4)
 # str(img3_rgb)
 # head(img3_rgb)
-display(img3_rgb)
+#display(img3_rgb)
 
 # f5 <- "2025_1km_6316_560.tfw"
 # rgb_3band_tfw <- read.table(f5)
@@ -1447,6 +1447,7 @@ if (cas == "4_long") {
   soph=0 #meaning: determination of sequence is easy
   n_nonortholines=0
   n_nonortholines2=0
+  n_total=4
 } #end cas="4_long"
 #########################################################
 
@@ -1708,9 +1709,9 @@ if (cas == "100_all+nonortho") { #solution for lines parallel to ref line
     
     vec <- 1 : n_nonortholines2
     for (n1 in vec) {
-      B5_6[n_ortholines2+n1,] <- c(0,0,0,0,0,0,0)
+      B5_6[n_ortholines2+n1,] <- 0
     }
-    
+    B5_6
     vec_nr
     
     B5_6$lnr[(n_ortholines2+1):(n_ortholines2+n_nonortholines2)] <- vec_nr
@@ -1815,7 +1816,8 @@ if (cas == "100_all+nonortho") { #solution for lines parallel to ref line
   
 } #end case= "100_all + nonortho"
 ################################################################################
-##case: non-orthogonal lines only (#5)
+
+##case: non-orthogonal lines only (#5) = manually
 if (cas == "nonortho_only") { 
   #uds <- img_ref[orig_x : wind_x,orig_y:wind_y,1:3]
   display(img_uds, method = "raster")
@@ -1838,9 +1840,9 @@ if (cas == "nonortho_only") {
   
   #determination of line segments manually
   lnr_det3 <- rep(0,n_nonortholines_max) #maximal number of line segments - subject of change
-  cat("determine nonorthogonal lines ", "\n")
-  cat("use scripts #17 or #18 or #19 at 'support_line_detection' ", "\n")
-  cat("input_mode= ", input_mode,"\n")
+  #cat("determine nonorthogonal lines ", "\n")
+  #cat("use scripts #17 or #18 or #19 at 'support_line_detection' ", "\n")
+  #cat("input_mode= ", input_mode,"\n")
   #n_nonortholines2
   ###########################################
   
@@ -1849,6 +1851,7 @@ if (cas == "nonortho_only") {
       proc_mode == "auto" && input_mode == "single" ||
       proc_mode == "obj_wise" && input_mode == "single") {
     
+    n_nonortholines_max <- n_nonortholines_max +1
     vec <- 1 : n_nonortholines_max #max number of additional lines (incl. 0)
     n_ortholines2 <- 0
     n_nonortholines2 <- 0
@@ -1873,7 +1876,6 @@ if (cas == "nonortho_only") {
       
       add_nr <- readline("type the label of an non-orthogonal line= ") #manual input at the console
       add_nr <- as.integer(add_nr)
-      add_nr
       
       if (add_nr > 0) {
         n_nonortholines2 <-  n_nonortholines2 + 1
@@ -1980,78 +1982,14 @@ if (cas == "nonortho_only") {
              cex=1.3, col="blue")
       x <- centers_PC[i,2]
       y <- centers_PC[i,3]
-      #orig_y_math <- -orig_y
       orig_y_img_math <- (-orig_y_img)
-      #points(x-orig_x,(y+orig_y_math),pch=18, asp=1, cex=1.3, col="green")
       points(x-orig_x_img,(y+orig_y_img_math),pch=18, asp=1, cex=1.3, col="blue")
-      #points(x-orig_EN[1,1],(y-orig_EN[2,1]),pch=18, asp=1, cex=1.3, col="green")
     } #end for-loop i
     
     #end of check-plot
     
-    #loop for plotting detected lines in image 'uds'
     
-    # for (n1 in vec4) {
-    #   browser()
-    #   display(img_uds, method = "raster")
-    #   #display(img_rgb_302_EBI,method = "raster")
-    #   #points((pc3$col - orig_x),(pc3$row - orig_y), pch='.', asp=1, cex=2, col = "green")
-    #   cat("PC_nr=", B5_6$lnr[n1], "\n")
-    #   theta_angle <- B5_6$theta_angle[n1]
-    #   theta_math <- (180 - theta_angle) #theta of oriented line
-    #   cat("theta_math= ",theta_math,"\n")
-    #   x <- centers_PC[n1,2]
-    #   y <- centers_PC[n1,3]
-    #   y_math <- (-y) #change to math_system #changed
-    #   p2 <- round(x * cos(theta_math/omega) + y_math * sin(theta_math/omega)) #changed
-    #   cat("p2= ",p2,"\n")
-    #   a <- (-1/tan(theta_math/omega))
-    #   b <- round(p2/sin(theta_math/omega))
-    #   
-    #   #calculation of intercept for image 'uds' (math_system)
-    #   #y1_math <- a * orig_x + b
-    #   y1_math <- a * orig_x_img + b #at digitized center
-    #   y1_math <- round(y1_math) #change to math-system
-    #   #orig_y_math <- (-orig_y) #change to math_system
-    #   #b2 <- y1_math - orig_y_math
-    #   b2_math <- y1_math - orig_y_img_math
-    #   #a_img <- a #change to img-system
-    #   a_img <- -a #change to img-system
-    #   a_img
-    #   #b2_img <- (-b2)
-    #   b2_img <- (-b2_math)
-    #   ####in support
-    #   # orig_y_img_math <- (-orig_y_img) #change to math-system
-    #   # b_math <- b
-    #   # y1 <- a * orig_x_img + b_math
-    #   # b2_math <- y1 - orig_y_img_math
-    #   ####
-    #   
-    #   # plotting of lines
-    #   coef2 <- c(b2_img,a_img)
-    #   
-    #   if (is.finite(a_img)) {
-    #     abline(coef2, col="blue", lty=1, lwd=2, asp=1)
-    #   }  else {
-    #     ##test
-    #     #browser()
-    #     ro_l1 <- abs(B4$ro_pixel[lnr]) #change of sign 
-    #     ro_l3 <- round(ro_l1 - orig_x_img, digits=1)
-    #     #ro_l3 <- round(ro_l1 - orig_y_img, digits=1) #if ro is in y-direction
-    #     #lines(c(ro_l3,ro_l3),c(0,wind_y-orig_y_img),col="red",lty=1,lwd=1.5,asp=1)
-    #     lines(c(ro_l3,ro_l3),c(0,wind_y_img-orig_y_img),col="red",lty=1,lwd=1.5,asp=1)
-    #     ## end of test
-    #     # ro_l1 <- B4$ro_pixel[lnr]
-    #     # ro_l2 <- ro_l1 + ro_1
-    #     # ro_l3 <- round(ro_l2 - orig_x)
-    #     # lines(c(ro_l3,ro_l3),c(orig_y, (wind_y - orig_y)),col="red")
-    #   } #end if-else
-    #   
-    #   cat("#","\n")
-    # } #end for-loop n1 (large scale)
-    # 
-    
-    ##plot of lines in uds
+    ##plot of lines in large-scale orthoimage (img_uds)
     vec <- 1:n_nonortholines
     for (i in vec) { 
       lnr=i #subject of change (manual operation)
@@ -2123,7 +2061,7 @@ if (cas == "nonortho_only") {
       n_nonortholines2 <- n_total
   #} #end of input_mode = "vector"
     
-  ##display image detail (large scale)
+  ##display ortho image (large scale)
   display(img_uds, method = "raster")
   n_lnr3 <- length(lnr_det3)
   vec3 <- 1 : n_lnr3
@@ -2258,18 +2196,15 @@ if (cas == "nonortho_only") {
   
   #check-plot (large scale)
   if (cas != "nonortho_only") {
-  par(mai = c(1.02,0.82,0.82,0.42)) 
-  x <- xc
-  y <- yc
-  r_max2 <- 1.1 * r_max
-  plot(x,-y, pch=3, cex=2, col="red", asp=1, 
-       xlim=c(xc - r_max2,xc + r_max2), 
-       ylim=c(-(yc + r_max2),-(yc - r_max2)), 
-       ann=TRUE, axes=TRUE, main=paste("b ",bnr2, sep=("")))
-  
-  #if (cas != "nonortho_only") {
-    #points(pc3$col, -pc3$row, pch=20, asp=1, cex=0.5, col="red")
-  }
+    par(mai = c(1.02,0.82,0.82,0.42)) 
+    x <- xc
+    y <- yc
+    r_max2 <- 1.1 * r_max
+    plot(x,-y, pch=3, cex=2, col="red", asp=1, 
+         xlim=c(xc - r_max2,xc + r_max2), 
+         ylim=c(-(yc + r_max2),-(yc - r_max2)), 
+         ann=TRUE, axes=TRUE, main=paste("b ",bnr2, sep=("")))
+  } #end if
   
   lnr_det6 <- lnr_det5
   B5_6[,8] <- 0 #is used for special objects
@@ -2294,10 +2229,10 @@ if (cas == "nonortho_only") {
   fname10 <- paste("./data/",Img_name,"/b",bnr2,"_B5_6.txt", sep="")
   write.table(B5_6,fname10,row.names = FALSE, col.names = FALSE)
   
-  #continue by program 'plot_results_on_references.R, Line 307, cas == "nonortho_only" '
+  #continue by program 'plot_results_on_references.R, Line 307, cas == "nonortho_only" (manually)
   setwd(home_dir2)
   source(paste("plot_results_on_references_v",v_nr,".R",sep=""))
-} #end case = "nonortho_only"
+} #end case = "nonorthogonal_lines_only"
 ################################################################################
 
 ## case=non-orthogonal lines only_RDP (#6)
@@ -2391,8 +2326,11 @@ if (cas == "nonortho_only_RDP") {
   n_simpl <- length(coords_simplified[,1])
   coords_simplified2 <- coords_simplified[,1:2]
   coords_simplified2
+  #continue by program 'plot_results_on_references.R, Line 307, cas == "nonortho_only" '
+  # setwd(home_dir2)
+  # source(paste("plot_results_on_references_v",v_nr,".R",sep=""))
 } #end case = "nonortho_only_RDP"
-################################################################################
+#
 
 ##expression for automatic selection of type (ty) of figure
 
@@ -2494,7 +2432,7 @@ if (cas == "nonortho_only") {
   ##continue by 'plot_results_on_references.R'
   setwd(home_dir2)
   source(paste("plot_results_on_references_v",v_nr,".R",sep=""))
-} #end case='nonortho_only' in program 'line_detection.R'
+} #end case='nonortho_only'
 ###########################################################################
 
 if (cas == "extr_wd" || cas == "4_long" || cas == "100_all" ||
