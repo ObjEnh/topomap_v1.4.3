@@ -1932,13 +1932,14 @@ B40[lnr,2] <- theta_img
 # cat("theta_ind=", theta_ind, "\n")
 
 ## calculation of ro_ind using theta_index and one measured point
+
 #theta_ind
 x=round(((dir_meas$x[1]+dir_meas$x[2])/2)+orig_x_img) #point (mean, img_system, small)
 cat("x= ",x,"\n")
 y=round(((dir_meas$y[1]+dir_meas$y[2])/2)+orig_y_img) #point (mean, img_system, small) check!
 cat("y= ",y,"\n")
 
-#plot in image (large scale)
+#plot in orthoimage (large scale)
 points(x-orig_x_img, y-orig_y_img,pch=16, asp =1, cex=1,asp=1, col="green") #large scale
 
 #plot in image (small scale)
@@ -1969,7 +1970,7 @@ theta_img
 B40[lnr,2] <- round(theta_img,digits=2)
 B40[lnr,3] <- ro_math #sign can be different
 B40
-# measure next line at #2425
+# measure next line at #1911
 ################################################################################
 
 ##search with theta_ind and ro_ind in B4
@@ -1996,6 +1997,7 @@ center_pts2_clean
 n_nonortholines <- nrow(center_pts2_clean)
 center_pts <- center_pts[1:n_nonortholines,]
 center_pts
+
 #store
 setwd(home_dir3)
 f6=paste("./",Img_name,"/b",bnr2,"_center_pts.txt",sep="")
@@ -2012,15 +2014,16 @@ B40 <- B40[1:n_nonortholines,]
 #colnames(B40) <- c("lnr","theta_math","ro_math","theta_angle","ro_pixel")
 
 lnr=4 #subject of change (manual operation)
-theta_math=-B40[lnr,2]
+theta_math=-B40[lnr,2] #change to math-system
 ro_math=B40[lnr,3]
-# B40[lnr,1] <- lnr
-# B40[lnr,2] <- theta_math 
-# B40[lnr,3] <- ro_math
-# if (theta_math >= 180) {
-#theta_math <- theta_math -180  
-# }
-# 
+B40[lnr,1] <- lnr
+B40[lnr,2] <- theta_math
+B40[lnr,3] <- ro_math
+
+if (theta_math >= 180) {
+  theta_math <- theta_math -180
+}
+
 # cat("theta_math= ", theta_math,"\n")
 a <- -1/tan(theta_math/omega)
 cat("a=",a,"\n")
@@ -2049,14 +2052,14 @@ a_img <- (-a)
 coef2 <- c(b2_img,a_img)
 
 if (is.finite(a_img) && is.finite(b2_img)) {
-  abline(coef2, col="blue", lty=1, lwd=2, asp=1)
+  abline(coef2, col="red", lty=1, lwd=2, asp=1)
 } else {
   ro_l1 <- -B4$ro_pixel[lnr]
   ro_l3 <- round(ro_l1 - orig_x_img)
-  #lines(c(ro_l3,ro_l3),c(0,wind_y_img-orig_y_img),col="red",lty=1,lwd=1.5,asp=1)
-  lines(c(ro_l3,ro_l3),c(0,wind_y_img-orig_y_img),col="red",lty=1,lwd=1.5,asp=1)
+  lines(c(ro_l3,ro_l3),c(0,wind_y_img-orig_y_img),col="blue",lty=1,lwd=1.5,asp=1)
 } #end if-else
-#end plot of line
+
+#end plot of line -> new line at #2016
 ###############################################################################
 #B4 <- B40
 B4 <- matrix(nrow=n_nonortholines,ncol=7)
@@ -2065,6 +2068,7 @@ head(B4)
 B4 <- data.frame(B4)
 names(B4) <- c("lnr", "theta_index", "ro_index", "n", "theta_angle","ro_pixel","n_pixel")
 head(B4)
+B40
 B4[1:n_nonortholines,1] <- B40[1:n_nonortholines,1]
 B4[1:n_nonortholines,5:6] <- B40[1:n_nonortholines,2:3]
 B4
@@ -2083,8 +2087,17 @@ B40 <- data.frame(B40)
 colnames(B40) <- c("lnr","theta_angle","ro_pixel")
 B40
 B40[1:n_nonortholines,1] <- B4[1:n_nonortholines,1]
-B40[1:n_nonortholines,2:3] <- B4[1:n_nonortholines,5:6]
-B40
+B40[1:n_nonortholines,2:3] <- -B4[1:n_nonortholines,5:6]
+B40 #img_system
+# B4[,5:6] <- B40[,2:3]
+# B4
+# #store
+# setwd(home_dir3)
+# f6=paste("./",Img_name,"/b",bnr2,"_line_param.txt",sep="")
+# write.table(B4,f6)
+# #read
+# B4 <- read.table(f6)
+B4 #math-system
 center_pts
 cas="nonortho_only"
 cat("continue with 'line_detection.R', line #1818","\n")
