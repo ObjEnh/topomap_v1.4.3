@@ -1979,7 +1979,7 @@ if (cas == "nonortho_only") {
       #points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="red") #center derived from PC
       #points(xc_img-orig_x_img,yc_img-orig_y_img,pch=3, asp=1, cex=1.3, col="red") #at digitized center
       points(xc_LCM-orig_x_img+orig_x_LCM,yc_LCM+orig_y_LCM-orig_y_img,pch=3, asp=1,
-             cex=1.3, col="blue")
+           cex=1.3, col="blue")
       x <- centers_PC[i,2]
       y <- centers_PC[i,3]
       orig_y_img_math <- (-orig_y_img)
@@ -2124,11 +2124,11 @@ if (cas == "nonortho_only") {
     cat("i=",i,"\n")
     #points((pc3$col - orig_x),(pc3$row - orig_y), pch='.', asp=1, cex=2, col = "green")
     #points(xc-orig_x,yc-orig_y,pch=3, asp=1, cex=1.3, col="red")
-    points(xc-orig_x_img,yc-orig_y_img,pch=3, asp=1, cex=1.3, col="red")
+    points(xc-orig_x_img,yc-orig_y_img,pch=3, asp=1, cex=1.3, col="blue")
     x <- centers_PC[i,2]
     y <- centers_PC[i,3]
     #points(x-orig_x,-(y-orig_y_math),pch=16, asp=1, cex=1.5, col="red")
-    points(x-orig_x_img,-(y-orig_y_img_math),pch=16, asp=1, cex=1.5, col="red")
+    points(x-orig_x_img,-(y-orig_y_img_math),pch=16, asp=1, cex=1.5, col="blue")
   } #end i-loop
   
   #end of check-plot
@@ -2200,7 +2200,7 @@ if (cas == "nonortho_only") {
     x <- xc
     y <- yc
     r_max2 <- 1.1 * r_max
-    plot(x,-y, pch=3, cex=2, col="red", asp=1, 
+    plot(x,-y, pch=3, cex=2, col="green", asp=1, 
          xlim=c(xc - r_max2,xc + r_max2), 
          ylim=c(-(yc + r_max2),-(yc - r_max2)), 
          ann=TRUE, axes=TRUE, main=paste("b ",bnr2, sep=("")))
