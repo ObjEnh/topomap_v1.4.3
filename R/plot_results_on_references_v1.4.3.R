@@ -318,11 +318,12 @@ if (cas == "nonortho_only") {
   b13_angle_df <- data.frame(b13_angle)
   names(b13_angle_df) <- c("nr_center","alpha","x_centre","y_centre")
   b13_angle_df
-  phi_deg <- (-B5_6$theta_angle) #change to math-system
+  phi_deg <- (-B5_6$theta_angle) #change to img-system
   phi_deg
   center_pts
   ro2 <- B5_6$ro_pixel
   ro2_cor <- ro2
+  
   #test for avoiding angles 90, 270 due to tan-function 
   n_phi <- length(phi_deg)
   vec9 <- 1 : n_phi
@@ -331,6 +332,7 @@ if (cas == "nonortho_only") {
     angle <- phi_deg[i]
     X <- center_pts$x[i]
     Y <- center_pts$y[i]
+    
     if (abs(angle) == 90 || abs(angle) == 270) {
       angle_mod = angle - 0.1 #correction to avoid 90/270 degrees,[degrees]
       cat("angle_mod= ",angle_mod, "\n") 
@@ -346,6 +348,7 @@ if (cas == "nonortho_only") {
   B5_6
   phi_deg <- B5_6$theta_angle 
   #B5_6$theta_angle <- phi_deg
+  phi_deg
   phi <- (phi_deg/180)*pi
   m <- length(phi_deg) #number of lines in object
   
@@ -371,6 +374,7 @@ if (cas == "nonortho_only") {
   
   ##plot of approximate corner coordinates
   display(img_uds,"raster")
+  
   #separated in x and y
   Points_x <- rep(0,n_pts+1)
   Points_x[n_pts+1] <- b0_1[1,1]
@@ -400,12 +404,14 @@ if (cas == "nonortho_only") {
   
   #loop
   i <- 0
+  
   while(i < k1){
     i <- i + 1
     x <- Points_x[i] - orig_x_img
     y <- Points_y[i] - orig_y_img
     points(x,-y, pch=20, cex=1.5, col="blue", asp=1)
   }
+  
   b_xy <- cbind(Points_x,Points_y)
   b_xy
   dimnames(b_xy)[[2]] <- list("x","y")
@@ -443,6 +449,7 @@ if (cas == "nonortho_only") {
           col="red", asp=1,lwd=2, lty=1)
   cat("are corrections of approximate polygon coordinates necessary? type Y or N: ")
   answ <- readline("answer: ")
+  
   if (answ == "Y") {
     setwd(home_dir1)
     source("spObj_plot_results_on_references_v1.4.3.R")
@@ -476,9 +483,9 @@ if (cas == "nonortho_only") {
   len1
 
   ##adjustment of corner coordinates
-  # weigthed average of angles
+  # weighted average of angles
   
-  phi_deg #prelinminary values
+  phi_deg #preliminary values
   vec7 <- 1:length(phi_deg) 
   
   for (i in vec7) {
@@ -646,6 +653,7 @@ if (cas == "nonortho_only") {
   x <- xc_LCM
   y <- yc_LCM
   r_max2=abs((orig_x_img - wind_x_img)/2)
+  
   #plot of coordinate system(img_system)
   plot(x,-y, pch=3, cex=2, col="red", asp=1, xlim=c(xc_LCM - r_max2, xc_LCM + r_max2),
        ylim=c(-(yc_LCM + r_max2),-(yc_LCM - r_max2)), ann = TRUE, axes = TRUE,
@@ -868,6 +876,8 @@ if (cas == "nonortho_only") {
   n_x <- nrow(b_seri_xy2)-1
   points((b_seri_xy3_ccw2[,2]-orig_x_img),(-b_seri_xy3_ccw2[,3]-orig_y_img),
          type="l", col="green", lty=1, lwd=2, asp=1)
+  #points((-b_seri_xy3_ccw2[,2]-orig_x_img),(b_seri_xy3_ccw2[,3]-orig_y_img),
+  #      type="l", col="green", lty=1, lwd=2, asp=1)
 
   vec_y <- 1 : n_x
 
@@ -882,7 +892,7 @@ if (cas == "nonortho_only") {
          labels = center_pts[i,1], pos=2, offset = 0.7, cex = 1, col = "green") #line labels
     points(center_pts[i,2]-orig_x_img, center_pts[i,3]-orig_y_img, type="p", col="blue", pch=20, asp=1)
     points(b_seri_xy3_ccw2[i,2]-orig_x_img,-b_seri_xy3_ccw2[i,3]-orig_y_img, type="p", col="red", pch=20, asp=1)
-    
+    points(-b_seri_xy3_ccw2[i,2]-orig_x_img,b_seri_xy3_ccw2[i,3]-orig_y_img, type="p", col="red", pch=20, asp=1)
   } #end for-loop
   # end of plot of outline with vertex-numbers onto enlarged orthoimage
   
@@ -928,8 +938,10 @@ if (cas == "nonortho_only") {
   # } #end if
   # #end of plotting the results for cas=nonortho_only
   # 
-  b_seri_xy3_ccw$y <- -b_seri_xy3_ccw$y 
+  #b_seri_xy3_ccw$x <- -b_seri_xy3_ccw$x #only for branch 'orthoimage'
   b_seri_xy3_ccw #math_system
+  #b_seri_xy3_ccw$y <- -b_seri_xy3_ccw$y 
+  
   ##storage of coordinates (ccw)
   setwd(home_dir)
   b_seri_xy3_ccw #math-system
@@ -1084,6 +1096,7 @@ if (cas == "nonortho_only_RDP") {
   ##storage of coordinates (ccw)
   setwd(home_dir)
   f5 <- paste("./results/",Img_name,"/RDP/b",bnr2,"_intsec_linepair_vertex_coord3.txt",sep="")
+  intsec_linepair_vertex_coord3
   write.table(intsec_linepair_vertex_coord3,f5)
   cat("does the result agree with the orthoimage (large scale)?","\n")
   
